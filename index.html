@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Aracelys Hernandez | Fotografa Profesional</title>
+    <link rel="icon" type="image/png" href="https://ik.imagekit.io/arancel/logoprincipal.png?tr=w-220,h-220:w-260,h-260,cm-pad_resize,bg-00B7CF">
+    <link rel="apple-touch-icon" href="https://ik.imagekit.io/arancel/logoprincipal.png?tr=w-220,h-220:w-260,h-260,cm-pad_resize,bg-00B7CF">
+    <meta property="og:title" content="Aracelys Hernandez | Fotografa Profesional">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Fotografia profesional - Aracelys Hernandez">
+    <meta property="og:image" content="https://ik.imagekit.io/arancel/logoprincipal.png?tr=w-220,h-220:w-260,h-260,cm-pad_resize,bg-00B7CF">
+    <meta property="og:image:width" content="260">
+    <meta property="og:image:height" content="260">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Aracelys Hernandez | Fotografa Profesional">
+    <meta name="twitter:image" content="https://ik.imagekit.io/arancel/logoprincipal.png?tr=w-220,h-220:w-260,h-260,cm-pad_resize,bg-00B7CF">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #5DADE2;
+            --color-primary-dark: #3498DB;
+            --color-primary-light: #AED6F1;
+            --color-text: #1a1a2e;
+            --color-text-light: #4a4a6a;
+            --color-bg: #ffffff;
+            --color-bg-warm: #f0f7ff;
+            --color-border: #d6eaf8;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background: var(--color-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-weight: 600;
+        }
+
+        /* ===== NAV ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            padding: 0 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            box-sizing: border-box;
+        }
+        .nav-left {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            z-index: 2;
+        }
+        .nav-center {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+        .nav-right {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 28px;
+            z-index: 2;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-light);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--color-primary);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            line-height: 0;
+        }
+        .logo img {
+            height: 56px;
+            width: auto;
+            display: block;
+            border-radius: 6px;
+        }
+        .social-nav {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+        .social-nav a {
+            color: var(--color-text-light);
+            transition: color 0.3s, transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .social-nav a:hover {
+            color: var(--color-primary);
+            transform: scale(1.12);
+        }
+        .social-nav svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            padding: 80px 50px 60px; /* 80px = altura navbar */
+            position: relative;
+            overflow: hidden;
+            background: #0a1628;
+            box-sizing: border-box;
+        }
+        .hero-content {
+            max-width: 520px;
+            position: relative;
+            z-index: 5;
+            margin-top: 56px;
+        }
+
+        /* Slider de fondo */
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.1s ease-in-out;
+            overflow: hidden;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 28%;
+            transform: scale(1.12);
+            filter: brightness(0.72) contrast(1.08);
+            transition: transform 6s ease-out;
+        }
+        .hero-slide.active img {
+            transform: scale(1.03);
+        }
+        /* Overlay para legibilidad */
+        .hero-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                105deg,
+                rgba(8,18,35,0.82) 0%,
+                rgba(8,18,35,0.45) 38%,
+                rgba(8,18,35,0.18) 100%
+            );
+            z-index: 2;
+        }
+        /* Título de la serie */
+        .hero-slide-title {
+            position: absolute;
+            bottom: 36px;
+            right: 48px;
+            z-index: 3;
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #ffffff;
+            opacity: 0.22;
+            pointer-events: none;
+            white-space: nowrap;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.35);
+        }
+
+        .hero-name {
+            font-size: 54px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 1.5px;
+            line-height: 1.08;
+            margin: 0 0 12px 0;
+            text-transform: uppercase;
+            text-shadow: 0 3px 20px rgba(0,0,0,0.45);
+        }
+        .hero-subtitle {
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.8);
+            margin: 0 0 36px 0;
+            font-weight: 700;
+        }
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 46px;
+            border: 2px solid #ffffff;
+            background: transparent;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            transition: all 0.35s;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+        .btn-primary:hover {
+            background: #ffffff;
+            color: #0a1628;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 64px;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 34px;
+            font-weight: 900;
+            color: #ffffff;
+            display: block;
+            line-height: 1;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+        }
+        .stat-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+            margin-top: 8px;
+        }
+
+        /* ===== SECCIONES ===== */
+        section { padding: 90px 50px; }
+        .section-header { display: flex; align-items: center; gap: 25px; margin-bottom: 50px; }
+        .section-title { font-size: 32px; font-weight: 900; color: var(--color-text); white-space: nowrap; text-transform: uppercase; letter-spacing: 3px; }
+        .section-line { flex: 1; height: 2px; background: var(--color-border); }
+
+        /* ===== SOBRE MI ===== */
+        .about { background: var(--color-bg); }
+        .about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .about-images { position: relative; height: 480px; }
+        .about-img-main { width: 70%; height: 380px; object-fit: cover; border-radius: 37.5px; position: absolute; bottom: 0; left: 0; box-shadow: 0 20px 40px rgba(93,173,226,0.15); }
+        .about-img-secondary { width: 55%; height: 310px; object-fit: cover; border-radius: 250px; position: absolute; top: 0; right: 0;transform: scale(0.7); }
+        .about-content h3 { font-size: 24px; font-weight: 800; margin-bottom: 20px; color: var(--color-text); text-transform: uppercase; letter-spacing: 2px; }
+        .about-content p { font-size: 13px; font-weight: 600; color: var(--color-text-light); margin-bottom: 18px; line-height: 1.9; text-align: justify; }
+        .about-tech { margin-top: 25px; padding: 25px; background: var(--color-bg-warm); border-left: 4px solid var(--color-primary); border-radius: 0 3px 3px 0; }
+        .about-tech h4 { font-size: 12px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--color-primary-dark); margin-bottom: 15px; }
+        .tech-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; list-style: none; }
+        .tech-list li { font-size: 12px; font-weight: 600; color: var(--color-text-light); padding-left: 18px; position: relative; }
+        .tech-list li::before { content: '>'; position: absolute; left: 0; color: var(--color-primary); font-weight: 900; }
+
+        /* ===== PROYECTOS - FILAS EDITORIALES POR SERIE ===== */
+        .projects { background: var(--color-bg-warm); }
+        .projects-wrapper { max-width: 1300px; margin: 0 auto; }
+
+        .series-row {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 40px;
+            align-items: start;
+            padding: 36px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .series-row:first-of-type { padding-top: 0; }
+        .series-row:last-of-type { border-bottom: none; }
+
+        .series-label {
+            position: sticky;
+            top: 100px;
+        }
+        .series-index {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--color-primary-dark);
+            margin-bottom: 10px;
+        }
+        .series-name {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-text);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+        .series-count {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--color-text-light);
+        }
+
+        .series-scroll {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x proximity;
+            padding-bottom: 14px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-primary-light) transparent;
+        }
+        .series-scroll::-webkit-scrollbar { height: 6px; }
+        .series-scroll::-webkit-scrollbar-thumb { background: var(--color-primary-light); border-radius: 3px; }
+        .series-scroll::-webkit-scrollbar-track { background: transparent; }
+
+        .series-item {
+            position: relative;
+            flex: 0 0 260px;
+            height: 340px;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #c5d5e4;
+            scroll-snap-align: start;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .series-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(93,173,226,0.25);
+        }
+        .series-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .series-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Icono de play para videos */
+        .series-item .play-icon {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,0.92);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            pointer-events: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease;
+        }
+        .series-item:hover .play-icon {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        .series-item .play-icon svg {
+            width: 18px; height: 18px;
+            fill: var(--color-primary-dark);
+            margin-left: 3px;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(10, 10, 20, 0.96);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 40px;
+        }
+        .lightbox.active { display: flex; }
+
+        .lightbox-top-bar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            z-index: 10;
+        }
+        .lightbox-title {
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: right;
+            max-width: 60%;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+        .lightbox-close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 32px;
+            font-weight: 300;
+            cursor: pointer;
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        .lightbox-close-btn:hover { background: rgba(255,255,255,0.1); }
+
+        .lightbox-media-wrap {
+            position: relative;
+            max-width: 85vw;
+            max-height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox img, .lightbox video {
+            max-width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 3px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .lightbox video { background: #000; }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 22px;
+            z-index: 10;
+        }
+        .lightbox-nav:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.5);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ===== PRECIOS ===== */
+        .prices { background: var(--color-bg); }
+        .prices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .price-card {
+            border: 2px solid var(--color-border); border-radius: 3px; overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s; background: white;
+        }
+        .price-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(93,173,226,0.12); }
+        .price-card.featured { border-color: var(--color-primary); transform: scale(1.04); }
+        .price-card.featured:hover { transform: scale(1.04) translateY(-8px); }
+        .price-header { position: relative; height: 170px; overflow: hidden; }
+        .price-header img { width: 100%; height: 100%; object-fit: cover; }
+        .price-header-overlay {
+            position: absolute; inset: 0; background: rgba(26,26,46,0.45);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;
+        }
+        .price-name { font-size: 14px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+        .price-amount { font-size: 38px; font-weight: 900; }
+        .price-body { padding: 28px; }
+        .price-feature { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 2px solid var(--color-border); font-size: 12px; }
+        .price-feature:last-child { border-bottom: none; }
+        .price-feature-label { color: var(--color-text-light); text-transform: uppercase; letter-spacing: 1px; font-size: 10px; font-weight: 700; }
+        .price-feature-value { color: var(--color-text); font-weight: 800; }
+        .price-btn {
+            display: block; width: 100%; padding: 14px; margin-top: 18px;
+            border: 2px solid var(--color-primary-dark); background: transparent;
+            color: var(--color-primary-dark); text-align: center; text-decoration: none;
+            font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+            transition: all 0.4s; cursor: pointer; border-radius: 2px;
+        }
+        .price-btn:hover { background: var(--color-primary); border-color: var(--color-primary); color: white; }
+        .price-card.featured .price-btn { background: var(--color-primary); border-color: var(--color-primary); color: white; }
+        .price-card.featured .price-btn:hover { background: var(--color-primary-dark); }
+
+        /* ===== TESTIMONIOS ===== */
+        .testimonials { background: var(--color-bg-warm); padding-bottom: 70px; }
+        .testimonial-card {
+            max-width: 800px; margin: 0 auto; background: white; padding: 60px 70px;
+            border-radius: 3px; text-align: center; position: relative;
+            box-shadow: 0 10px 40px rgba(93,173,226,0.08); border: 2px solid var(--color-border);
+        }
+        .testimonial-avatar { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin: -105px auto 25px; border: 5px solid white; box-shadow: 0 5px 20px rgba(93,173,226,0.15); }
+        .testimonial-name { font-size: 20px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; color: var(--color-text); }
+        .testimonial-text { font-size: 13px; font-weight: 600; color: var(--color-text-light); line-height: 1.9; }
+        .testimonial-nav { display: flex; justify-content: center; gap: 12px; margin-top: 35px; }
+        .testimonial-dot { width: 35px; height: 3px; background: var(--color-border); cursor: pointer; transition: background 0.3s; border: none; }
+        .testimonial-dot.active { background: var(--color-primary); }
+
+        /* ===== FOOTER ===== */
+        .footer { background: var(--color-bg); padding: 60px 50px; border-top: 2px solid var(--color-border); }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 2fr; gap: 50px; align-items: start; }
+        .footer-brand .logo {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--color-primary);
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        .footer-brand .logo img {
+            height: 36px;
+            width: auto;
+        }
+        .footer-brand p { font-size: 12px; font-weight: 600; color: var(--color-text-light); margin-bottom: 8px; }
+        .footer-links h4 { font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; color: var(--color-text); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { text-decoration: none; color: var(--color-text-light); font-size: 12px; font-weight: 600; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--color-primary); }
+        .footer-social { display: flex; gap: 16px; }
+        .footer-social a { 
+            color: var(--color-text-light); 
+            transition: color 0.3s, transform 0.3s; 
+            display: flex; align-items: center;
+        }
+        .footer-social a:hover { color: var(--color-primary); transform: scale(1.15); }
+        .footer-social svg { width: 24px; height: 24px; fill: currentColor; }
+        .footer-newsletter h4 { font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; color: var(--color-text); }
+        .newsletter-form { display: flex; border: 2px solid var(--color-border); border-radius: 2px; overflow: hidden; }
+        .newsletter-form input { flex: 1; padding: 12px 15px; border: none; outline: none; font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+        .newsletter-form input::placeholder { color: #aaa; font-weight: 500; }
+        .newsletter-form button { padding: 12px 22px; border: none; background: transparent; color: var(--color-text); font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border-left: 2px solid var(--color-border); transition: all 0.3s; font-family: var(--font-body); }
+        .newsletter-form button:hover { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+        .footer-bottom { text-align: center; padding: 25px; font-size: 11px; font-weight: 600; color: var(--color-text-light); border-top: 2px solid var(--color-border); margin-top: 40px; }
+
+        /* ===== ANIMACIONES ===== */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .series-row { grid-template-columns: 1fr; gap: 16px; }
+            .series-label { position: static; }
+            .series-item { flex: 0 0 220px; height: 290px; }
+            .prices-grid { grid-template-columns: 1fr; max-width: 400px; }
+            .price-card.featured { transform: none; }
+            .about-container { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                height: 64px;
+                padding: 0 16px;
+            }
+            .nav-left { display: none; }
+            .nav-right .nav-links { display: none; }
+            .nav-center {
+                position: static;
+                transform: none;
+                left: auto;
+                top: auto;
+            }
+            .logo img { height: 44px; }
+            .nav-right { gap: 12px; }
+            section { padding: 50px 20px; }
+            .hero { padding: 64px 20px 40px; min-height: 100vh; }
+            .hero-content { margin-top: 24px; }
+            .hero-name { font-size: 36px; }
+            .hero-slide-title { font-size: 32px; bottom: 24px; right: 16px; letter-spacing: 3px; }
+            .hero-stats { gap: 28px; margin-top: 56px; }
+            .stat-number { font-size: 28px; }
+            .series-row { padding: 24px 0; }
+            .series-item { flex: 0 0 180px; height: 240px; }
+            .series-name { font-size: 19px; }
+            .footer-container { grid-template-columns: 1fr; gap: 25px; }
+            .testimonial-card { padding: 40px 25px; }
+            .lightbox-title { font-size: 11px; max-width: 70%; }
+            .lightbox-top-bar { padding: 15px 20px; }
+            .lightbox-nav { width: 40px; height: 40px; font-size: 18px; }
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
+        }
+
+
+        /* ===== RESPONSIVE MOBILE REFINEMENT =====
+           Mantiene el diseño de escritorio y reorganiza los elementos
+           para que en teléfonos no se desplacen ni se superpongan.
+        */
+        @media (max-width: 768px) {
+            html, body {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            body {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+            }
+
+            /* NAVBAR */
+            .navbar {
+                height: 64px;
+                min-height: 64px;
+                padding: 0 max(14px, env(safe-area-inset-left)) 0 max(14px, env(safe-area-inset-right));
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                gap: 8px;
+            }
+
+            .nav-left {
+                display: flex;
+                min-width: 0;
+            }
+
+            .nav-left .nav-links {
+                display: none;
+            }
+
+            .nav-center {
+                position: static;
+                transform: none;
+                grid-column: 2;
+                justify-self: center;
+                min-width: 0;
+            }
+
+            .nav-right {
+                grid-column: 3;
+                justify-self: end;
+                display: flex;
+                min-width: 0;
+                gap: 0;
+            }
+
+            .nav-right > .nav-links {
+                display: none;
+            }
+
+            .logo img {
+                height: 43px;
+                width: auto;
+                max-width: 150px;
+            }
+
+            .social-nav {
+                gap: 10px;
+            }
+
+            .social-nav a {
+                width: 34px;
+                height: 34px;
+                flex: 0 0 34px;
+            }
+
+            .social-nav svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            /* HERO */
+            .hero {
+                min-height: 100svh;
+                min-height: 100dvh;
+                height: auto;
+                padding: calc(64px + env(safe-area-inset-top)) 20px 34px;
+                align-items: center;
+            }
+
+            .hero-slider,
+            .hero-slide {
+                width: 100%;
+                height: 100%;
+            }
+
+            .hero-slide img {
+                object-position: 52% center;
+                transform: scale(1.06);
+            }
+
+            .hero-slide.active img {
+                transform: scale(1.01);
+            }
+
+            .hero-slide::after {
+                background: linear-gradient(
+                    180deg,
+                    rgba(8,18,35,0.38) 0%,
+                    rgba(8,18,35,0.48) 42%,
+                    rgba(8,18,35,0.78) 100%
+                );
+            }
+
+            .hero-content {
+                width: 100%;
+                max-width: 520px;
+                margin: 0 auto;
+                align-self: flex-end;
+                padding-bottom: 6vh;
+                text-align: left;
+            }
+
+            .hero-name {
+                font-size: clamp(32px, 10vw, 42px);
+                line-height: 1.04;
+                letter-spacing: 1px;
+                margin-bottom: 10px;
+            }
+
+            .hero-subtitle {
+                font-size: 11px;
+                letter-spacing: 2.8px;
+                margin-bottom: 24px;
+            }
+
+            .btn-primary {
+                padding: 13px 28px;
+                font-size: 10px;
+                letter-spacing: 2.5px;
+            }
+
+            .hero-stats {
+                width: 100%;
+                gap: 0;
+                justify-content: space-between;
+                margin-top: 38px;
+            }
+
+            .stat-item {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .stat-number {
+                font-size: clamp(25px, 7vw, 31px);
+            }
+
+            .stat-label {
+                font-size: 8px;
+                letter-spacing: 1.3px;
+                white-space: nowrap;
+            }
+
+            .hero-slide-title {
+                max-width: 72%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                font-size: clamp(22px, 8vw, 32px);
+                bottom: 22px;
+                right: 16px;
+                letter-spacing: 2px;
+            }
+
+            /* SECCIONES */
+            section {
+                padding: 56px 18px;
+            }
+
+            .section-header {
+                width: 100%;
+                gap: 14px;
+                margin-bottom: 32px;
+            }
+
+            .section-title {
+                font-size: clamp(22px, 7vw, 29px);
+                letter-spacing: 2px;
+                white-space: nowrap;
+            }
+
+            .section-line {
+                min-width: 20px;
+                height: 2px;
+            }
+
+            /* SOBRE MI */
+            .about-container {
+                display: flex;
+                flex-direction: column;
+                gap: 36px;
+                width: 100%;
+            }
+
+            .about-images {
+                width: 100%;
+                height: min(390px, 92vw);
+                max-width: 520px;
+                margin: 0 auto;
+            }
+
+            .about-img-main {
+                width: 73%;
+                height: 82%;
+                left: 0;
+                bottom: 0;
+                border-radius: 28px;
+                object-position: center;
+            }
+
+            .about-img-secondary {
+                width: 43%;
+                height: 58%;
+                top: 0;
+                right: 0;
+                transform: scale(0.9);
+                object-fit: contain;
+            }
+
+            .about-content {
+                width: 100%;
+            }
+
+            .about-content .section-header {
+                margin-bottom: 24px !important;
+            }
+
+            .about-content p {
+                font-size: 12px;
+                line-height: 1.8;
+                text-align: left;
+                margin-bottom: 16px;
+            }
+
+            .about-tech {
+                margin-top: 22px;
+                padding: 20px 16px;
+            }
+
+            .tech-list {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .tech-list li {
+                font-size: 11px;
+                line-height: 1.45;
+                padding-left: 16px;
+            }
+
+            /* PROYECTOS */
+            .projects-wrapper {
+                width: 100%;
+                max-width: none;
+            }
+
+            .series-row {
+                display: block;
+                width: 100%;
+                padding: 26px 0;
+            }
+
+            .series-label {
+                position: static;
+                width: 100%;
+                margin-bottom: 16px;
+            }
+
+            .series-index {
+                font-size: 9px;
+                letter-spacing: 2px;
+                margin-bottom: 6px;
+            }
+
+            .series-name {
+                font-size: 18px;
+                line-height: 1.2;
+                margin-bottom: 5px;
+            }
+
+            .series-count {
+                font-size: 9px;
+            }
+
+            .series-scroll {
+                width: calc(100vw - 18px);
+                max-width: none;
+                margin-left: 0;
+                gap: 10px;
+                padding: 2px 18px 12px 0;
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x mandatory;
+                scrollbar-width: none;
+            }
+
+            .series-scroll::-webkit-scrollbar {
+                display: none;
+            }
+
+            .series-item {
+                flex: 0 0 clamp(170px, 55vw, 220px);
+                height: clamp(225px, 70vw, 285px);
+                border-radius: 5px;
+                scroll-snap-align: start;
+            }
+
+            .series-item .play-icon {
+                width: 46px;
+                height: 46px;
+            }
+
+            /* LIGHTBOX */
+            .lightbox {
+                padding: 0;
+                padding-top: env(safe-area-inset-top);
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            .lightbox-top-bar {
+                top: env(safe-area-inset-top);
+                padding: 12px 14px;
+                width: 100%;
+            }
+
+            .lightbox-close-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 29px;
+                flex: 0 0 40px;
+            }
+
+            .lightbox-title {
+                font-size: 9px;
+                letter-spacing: 1.5px;
+                max-width: calc(100% - 52px);
+                text-align: right;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .lightbox-media-wrap {
+                width: 100%;
+                max-width: 100%;
+                max-height: 82svh;
+                max-height: 82dvh;
+                padding: 0 48px;
+            }
+
+            .lightbox img,
+            .lightbox video {
+                max-width: 100%;
+                max-height: 78svh;
+                max-height: 78dvh;
+                width: auto;
+                height: auto;
+            }
+
+            .lightbox-nav {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+            }
+
+            .lightbox-prev {
+                left: 8px;
+            }
+
+            .lightbox-next {
+                right: 8px;
+            }
+
+            .lightbox-counter {
+                bottom: calc(14px + env(safe-area-inset-bottom));
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            /* PRECIOS */
+            .prices-grid {
+                width: 100%;
+                max-width: 420px;
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .price-card,
+            .price-card.featured {
+                width: 100%;
+                transform: none;
+            }
+
+            .price-card:hover,
+            .price-card.featured:hover {
+                transform: none;
+            }
+
+            .price-header {
+                height: 155px;
+            }
+
+            .price-name {
+                font-size: 12px;
+                letter-spacing: 2px;
+                text-align: center;
+                padding: 0 15px;
+            }
+
+            .price-amount {
+                font-size: 34px;
+            }
+
+            .price-body {
+                padding: 22px 18px;
+            }
+
+            .price-feature {
+                gap: 12px;
+                padding: 12px 0;
+            }
+
+            .price-feature-label {
+                font-size: 9px;
+            }
+
+            .price-feature-value {
+                font-size: 11px;
+                text-align: right;
+            }
+
+            /* TESTIMONIOS */
+            .testimonials {
+                padding-bottom: 55px;
+            }
+
+            .testimonial-card {
+                width: 100%;
+                padding: 50px 20px 28px;
+            }
+
+            .testimonial-avatar {
+                width: 76px;
+                height: 76px;
+                margin: -91px auto 22px;
+            }
+
+            .testimonial-name {
+                font-size: 17px;
+                letter-spacing: 2px;
+            }
+
+            .testimonial-text {
+                font-size: 12px;
+                line-height: 1.8;
+            }
+
+            /* FOOTER */
+            .footer {
+                padding: 48px 18px 0;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                width: 100%;
+            }
+
+            .footer-brand .logo img {
+                height: 34px;
+            }
+
+            .footer-newsletter {
+                width: 100%;
+            }
+
+            .newsletter-form {
+                width: 100%;
+            }
+
+            .newsletter-form input {
+                min-width: 0;
+                width: 100%;
+                padding: 12px;
+                font-size: 11px;
+            }
+
+            .newsletter-form button {
+                flex: 0 0 auto;
+                padding: 12px 14px;
+                font-size: 9px;
+                letter-spacing: 1.3px;
+            }
+
+            .footer-bottom {
+                margin-top: 30px;
+                padding: 20px 4px;
+                font-size: 9px;
+                line-height: 1.5;
+            }
+
+            /* Reduce animation work on mobile and prevent accidental
+               layout movement caused by the particle layer. */
+            #particles-canvas {
+                opacity: 0.35;
+                filter: blur(0.8px);
+            }
+        }
+
+        @media (max-width: 380px) {
+            .navbar {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .logo img {
+                height: 39px;
+                max-width: 132px;
+            }
+
+            .social-nav {
+                gap: 5px;
+            }
+
+            .social-nav a {
+                width: 30px;
+                height: 30px;
+                flex-basis: 30px;
+            }
+
+            section {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .hero {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .hero-name {
+                font-size: 31px;
+            }
+
+            .hero-stats {
+                margin-top: 32px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+
+            .stat-label {
+                font-size: 7px;
+                letter-spacing: 1px;
+            }
+
+            .series-scroll {
+                width: calc(100vw - 15px);
+            }
+
+            .series-item {
+                flex-basis: 165px;
+                height: 220px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            /* Desktop remains visually unchanged. */
+            .hero,
+            section,
+            .navbar {
+                overflow-x: clip;
+            }
+        }
+
+        /* ===== PARTICULAS ARCOIRIS ===== */
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.55;
+            filter: blur(1.2px);
+        }
+    
+/* ===== MOBILE PORTRAIT NAVIGATION FIX ===== */
+
+
+
+
+
+
+
+
+/* =========================================================
+   MOBILE NAV — TRUE GLASS + BLUR + FINE GRAIN / NOISE
+   ========================================================= */
+
+
+
+
+
+
+
+/* Extra visible glass diffusion fallback */
+@supports not ((backdrop-filter: blur(34px)) or (-webkit-backdrop-filter: blur(34px))) {
+  
+}
+
+
+/* =========================================================
+   MOBILE NAVIGATION — TRUE BACKDROP GLASS
+   The menu is fixed independently from the opaque desktop navbar
+   so backdrop-filter can sample the actual page behind it.
+   ========================================================= */
+@media (max-width: 768px) {
+
+  /* Keep the desktop navbar from blocking the backdrop of the glass menu */
+  .navbar {
+    background: rgba(255,255,255,0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .mobile-nav-links {
+    position: fixed;
+    top: calc(64px + env(safe-area-inset-top) + 7px);
+    left: 10px;
+    right: 10px;
+    z-index: 2000;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+
+    min-height: 50px;
+    padding: 6px;
+
+    /*
+      Very light glass tint.
+      The blur comes from backdrop-filter, not from the background color.
+    */
+    background: rgba(255,255,255,0.075);
+
+    border: 1px solid rgba(255,255,255,0.82);
+    border-radius: 18px;
+
+    -webkit-backdrop-filter: blur(5px) saturate(140%);
+    backdrop-filter: blur(5px) saturate(140%);
+
+    box-shadow:
+      0 8px 30px rgba(0,0,0,0.14),
+      inset 0 1px 0 rgba(255,255,255,0.62),
+      inset 0 -1px 0 rgba(255,255,255,0.16);
+
+    overflow: hidden;
+    white-space: nowrap;
+    isolation: isolate;
+
+    /* Prevent browser touch/selection effects on the navigation itself */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Fine grain/noise */
+  .mobile-nav-links::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.17;
+    mix-blend-mode: soft-light;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Glass reflection */
+  .mobile-nav-links::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 17px;
+
+    background:
+      linear-gradient(
+        115deg,
+        rgba(255,255,255,0.16) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(255,255,255,0.07) 100%
+      );
+
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.30),
+      inset 0 0 20px rgba(255,255,255,0.05);
+  }
+
+  .mobile-nav-links a {
+    position: relative;
+    z-index: 2;
+
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 36px;
+
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    color: rgba(139, 193, 255, 0.98) !important;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.045em;
+    text-decoration: none;
+
+    text-shadow:
+      0 1px 4px rgba(0,0,0,0.40),
+      0 0 8px rgba(255,255,255,0.10);
+
+    border-radius: 11px;
+
+    /* Remove the blue tap/selection flash */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    outline: none;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .mobile-nav-links a + a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 25%;
+    width: 1px;
+    height: 50%;
+    background: rgba(255,255,255,0.34);
+    pointer-events: none;
+  }
+
+  /* No blue focus/tap block */
+  .mobile-nav-links a:focus,
+  .mobile-nav-links a:focus-visible,
+  .mobile-nav-links a:active {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav-links a:hover,
+  .mobile-nav-links a:focus-visible {
+    color: #fff !important;
+    background: rgba(255,255,255,0.09);
+  }
+
+  .mobile-nav-links a:active {
+    background: rgba(255,255,255,0.06);
+    transform: none;
+  }
+
+  .hero {
+    padding-top: 78px !important;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .mobile-nav-links {
+    top: calc(64px + env(safe-area-inset-top) + 6px);
+    left: 6px;
+    right: 6px;
+    min-height: 47px;
+    padding: 5px;
+    border-radius: 16px;
+
+    -webkit-backdrop-filter: blur(35px) saturate(140%);
+    backdrop-filter: blur(35px) saturate(140%);
+  }
+
+  .mobile-nav-links::before {
+    border-radius: 15px;
+  }
+
+  .mobile-nav-links a {
+    min-height: 34px;
+    padding: 5px;
+    font-size: 9px;
+    letter-spacing: 0.025em;
+  }
+
+  .hero {
+    padding-top: 74px !important;
+  }
+}
+
+/* Desktop: mobile menu does not exist visually */
+@media (min-width: 769px) {
+  .mobile-nav-links {
+    display: none !important;
+  }
+}
+
+/* ===== MOBILE TOUCH / ZOOM PROTECTION ===== */
+@media (max-width: 768px) {
+  html,
+  body {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-x: none;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+
+</style>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== NAV ===== -->
+    <nav class="navbar">
+        <div class="mobile-nav-links" aria-label="Navegación móvil">
+          <a href="#about">Sobre mí</a>
+          <a href="#projects">Proyectos</a>
+          <a href="#prices">Precios</a>
+          <a href="#contact">Contactos</a>
+        </div>
+
+        <div class="nav-left">
+            <ul class="nav-links">
+                <li><a href="#about">Sobre Mi</a></li>
+                <li><a href="#projects">Proyectos</a></li>
+            </ul>
+        </div>
+        <div class="nav-center">
+            <a href="#" class="logo">
+                <img src="https://ik.imagekit.io/arancel/logoprincipal.png" alt="Araleenciel - Arc Ciel">
+            </a>
+        </div>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#prices">Precios</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+            <div class="social-nav">
+                <a href="https://www.instagram.com/araleenciel/" target="_blank" title="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="https://wa.me/18091234567" target="_blank" title="WhatsApp">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <!-- Slider de fondo dinámico -->
+        <div class="hero-slider" id="heroSlider">
+            <div class="hero-slide active">
+                <img src="https://ik.imagekit.io/hp9cetvgb/fotos/REEDITADA%202.png?updatedAt=1788649988245" alt="Brisa">
+                <div class="hero-slide-title">Brisa</div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%201.png?updatedAt=1787446132803" alt="Hot Pink">
+                <div class="hero-slide-title">Hot Pink</div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028-3.png?updatedAt=1788650509646" alt="Circus Baby">
+                <div class="hero-slide-title">Circus Baby</div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%201.1.png?updatedAt=1787444994442" alt="Rocket queen">
+                <div class="hero-slide-title">Rocket queen</div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%204.png?updatedAt=1788650307887" alt="Princesa mononoke">
+                <div class="hero-slide-title">Princesa mononoke</div>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-name">Aracelys<br>Hernandez</h1>
+            <p class="hero-subtitle">Tu Fotografa</p>
+            <a href="#contact" class="btn-primary">Contactar</a>
+            <div class="hero-stats">
+                <div class="stat-item"><span class="stat-number">7+</span><span class="stat-label">Experiencia</span></div>
+                <div class="stat-item"><span class="stat-number">48</span><span class="stat-label">Clientes</span></div>
+                <div class="stat-item"><span class="stat-number">128</span><span class="stat-label">Sesiones</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOBRE MI ===== -->
+    <section class="about" id="about">
+        <div class="about-container fade-in">
+            <div class="about-images">
+                <img src="https://ik.imagekit.io/arancel/808501254_18069931991752099_1172092219998358095_n.jpg" alt="Aracelys Hernandez" class="about-img-main">
+                <img src="https://ik.imagekit.io/arancel/logoprincipal.png" alt="Presentacion" class="about-img-secondary">
+            </div>
+            <div class="about-content">
+                <div class="section-header" style="margin-bottom:25px;">
+                    <h2 class="section-title">Sobre Mi</h2>
+                    <div class="section-line"></div>
+                </div>
+                <p>Soy fotografa profesional apasionada por capturar la esencia de cada momento. Mi trabajo abarca desde retratos intimos hasta grandes eventos, colaborando con marcas reconocidas y clientes particulares que buscan algo mas que una simple fotografia.</p>
+                <p>Con 7 anos de experiencia en la industria, he desarrollado un estilo visual que combina la luz natural con tecnicas de post-procesado avanzadas. Mi objetivo es crear imagenes que no solo se vean bien, sino que evoquen emociones autenticas y perduren en el tiempo.</p>
+                <p>Asisto regularmente a seminarios y talleres de retoque fotografico para mantenerme a la vanguardia de las ultimas tendencias. Amo la naturaleza y por eso armonizo cada sesion con el entorno que nos rodea. Si deseas contratar mis servicios, contactame y conversemos los detalles de tu proyecto.</p>
+                <div class="about-tech">
+                    <h4>Especificaciones Tecnicas</h4>
+                    <ul class="tech-list">
+                        <li>Camara: Sony A7R IV / Canon R5</li>
+                        <li>Opticas: 35mm, 50mm, 85mm, 70-200mm</li>
+                        <li>Iluminacion: Godox AD600Pro, Softboxes</li>
+                        <li>Edicion: Lightroom + Photoshop CC</li>
+                        <li>Formato: RAW + JPEG HQ</li>
+                        <li>Resolucion: Entrega en 4K/Print</li>
+                        <li>Colorimetria: Calibracion X-Rite</li>
+                        <li>Backup: Dual SSD + Cloud</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROYECTOS - FILAS EDITORIALES POR SERIE ===== -->
+    <section class="projects" id="projects">
+        <div class="projects-wrapper">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Proyectos</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <!-- Fila: Rocket Queen -->
+            <div class="series-row fade-in">
+                <div class="series-label">
+                    <span class="series-index">Serie 01</span>
+                    <h3 class="series-name">Rocket Queen</h3>
+                    <span class="series-count">5 fotos</span>
+                </div>
+                <div class="series-scroll">
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%202.1.png?updatedAt=1787444999406" data-title="Rocket Queen 01" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%202.1.png?updatedAt=1787444999406" alt="Rocket Queen 01">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%201.1.png?updatedAt=1787444994442" data-title="Rocket Queen 02" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%201.1.png?updatedAt=1787444994442" alt="Rocket Queen 02">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%203.1.png?updatedAt=1787445004573" data-title="Rocket Queen 03" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%203.1.png?updatedAt=1787445004573" alt="Rocket Queen 03">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%206.png?updatedAt=1787444993693" data-title="Rocket Queen 04" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%206.png?updatedAt=1787444993693" alt="Rocket Queen 04">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%209.png?updatedAt=1787444998046" data-title="Rocket Queen 05" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%209.png?updatedAt=1787444998046" alt="Rocket Queen 05">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila: Princesa Mononoke -->
+            <div class="series-row fade-in">
+                <div class="series-label">
+                    <span class="series-index">Serie 02</span>
+                    <h3 class="series-name">Princesa Mononoke</h3>
+                    <span class="series-count">4 fotos</span>
+                </div>
+                <div class="series-scroll">
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%201.png?updatedAt=1788650306285" data-title="Princesa Mononoke 01" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%201.png?updatedAt=1788650306285" alt="Princesa Mononoke 01">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%204.png?updatedAt=1788650307887" data-title="Princesa Mononoke 02" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%204.png?updatedAt=1788650307887" alt="Princesa Mononoke 02">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%205.png?updatedAt=1788650298079" data-title="Princesa Mononoke 03" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%205.png?updatedAt=1788650298079" alt="Princesa Mononoke 03">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%203.png?updatedAt=1788650288736" data-title="Princesa Mononoke 04" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%203.png?updatedAt=1788650288736" alt="Princesa Mononoke 04">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila: Brisa -->
+            <div class="series-row fade-in">
+                <div class="series-label">
+                    <span class="series-index">Serie 03</span>
+                    <h3 class="series-name">Brisa</h3>
+                    <span class="series-count">3 fotos</span>
+                </div>
+                <div class="series-scroll">
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/REEDITADA%201.png?updatedAt=1788649988114" data-title="Brisa 01" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/REEDITADA%201.png?updatedAt=1788649988114" alt="Brisa 01">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/REEDITADA%202.png?updatedAt=1788649988245" data-title="Brisa 02" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/REEDITADA%202.png?updatedAt=1788649988245" alt="Brisa 02">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/REEDITADA%203.png?updatedAt=1788649988143" data-title="Brisa 03" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/REEDITADA%203.png?updatedAt=1788649988143" alt="Brisa 03">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila: Hot Pink -->
+            <div class="series-row fade-in">
+                <div class="series-label">
+                    <span class="series-index">Serie 04</span>
+                    <h3 class="series-name">Hot Pink</h3>
+                    <span class="series-count">4 fotos</span>
+                </div>
+                <div class="series-scroll">
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%201.png?updatedAt=1787446132803" data-title="Hot Pink 01" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%201.png?updatedAt=1787446132803" alt="Hot Pink 01">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%202.png?updatedAt=1787446132553" data-title="Hot Pink 02" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%202.png?updatedAt=1787446132553" alt="Hot Pink 02">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%203.png?updatedAt=1787446132999" data-title="Hot Pink 03" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%203.png?updatedAt=1787446132999" alt="Hot Pink 03">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%204.png?updatedAt=1787446133535" data-title="Hot Pink 04" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%204.png?updatedAt=1787446133535" alt="Hot Pink 04">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila: Circus Baby -->
+            <div class="series-row fade-in">
+                <div class="series-label">
+                    <span class="series-index">Serie 05</span>
+                    <h3 class="series-name">Circus Baby</h3>
+                    <span class="series-count">5 fotos</span>
+                </div>
+                <div class="series-scroll">
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028-5.png?updatedAt=1788650509660" data-title="Circus Baby 01" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028-5.png?updatedAt=1788650509660" alt="Circus Baby 01">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028-2.png?updatedAt=1788650509595" data-title="Circus Baby 02" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028-2.png?updatedAt=1788650509595" alt="Circus Baby 02">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028.png?updatedAt=1788650552960" data-title="Circus Baby 03" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028.png?updatedAt=1788650552960" alt="Circus Baby 03">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028-3.png?updatedAt=1788650509646" data-title="Circus Baby 04" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028-3.png?updatedAt=1788650509646" alt="Circus Baby 04">
+                    </div>
+                     <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028-4.png?updatedAt=1788650509625" data-title="Circus Baby 05" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/edit%20cosplay%2028-4.png?updatedAt=1788650509625" alt="Circus Baby 05">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila: Amantes -->
+            <div class="series-row fade-in">
+                <div class="series-label">
+                    <span class="series-index">Serie 06</span>
+                    <h3 class="series-name">Amantes</h3>
+                    <span class="series-count">5 fotos</span>
+                </div>
+                <div class="series-scroll">
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%205.png?updatedAt=1790121318660" data-title="Amantes 01" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%205.png?updatedAt=1790121318660" alt="Amantes 01">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%204.png?updatedAt=1790121332913" data-title="Amantes 02" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%204.png?updatedAt=1790121332913" alt="Amantes 02">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%202.png?updatedAt=1790121332699" data-title="Amantes 03" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%202.png?updatedAt=1790121332699" alt="Amantes 03">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%201.png?updatedAt=1790121318703" data-title="Amantes 04" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%201.png?updatedAt=1790121318703" alt="Amantes 04">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%203.2.png?updatedAt=1790121318685" data-title="Amantes 05" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%203.2.png?updatedAt=1790121318685" alt="Amantes 05">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila: Zelda & Link -->
+            <div class="series-row fade-in">
+                <div class="series-label">
+                    <span class="series-index">Serie 07</span>
+                    <h3 class="series-name">Zelda &amp; Link</h3>
+                    <span class="series-count">7 fotos</span>
+                </div>
+                <div class="series-scroll">
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%204.png" data-title="Zelda &amp; Link 01" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%204.png" alt="Zelda &amp; Link 01">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%205.png" data-title="Zelda &amp; Link 02" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%205.png" alt="Zelda &amp; Link 02">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/ZELDA%201-2.png" data-title="Zelda &amp; Link 03" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/ZELDA%201-2.png" alt="Zelda &amp; Link 03">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%203-2.png" data-title="Zelda &amp; Link 04" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%203-2.png" alt="Zelda &amp; Link 04">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%202.png" data-title="Zelda &amp; Link 05" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%202.png" alt="Zelda &amp; Link 05">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%201-2.png" data-title="Zelda &amp; Link 06" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/Link%201-2.png" alt="Zelda &amp; Link 06">
+                    </div>
+                    <div class="series-item" data-src="https://ik.imagekit.io/hp9cetvgb/fotos/LINK%20Y%20ZELDA-2.png" data-title="Zelda &amp; Link 07" data-type="image">
+                        <img src="https://ik.imagekit.io/hp9cetvgb/fotos/LINK%20Y%20ZELDA-2.png" alt="Zelda &amp; Link 07">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-top-bar">
+            <button class="lightbox-close-btn" onclick="closeLightbox()">&times;</button>
+            <div class="lightbox-title" id="lightboxTitle">Titulo de la imagen</div>
+        </div>
+        <div class="lightbox-media-wrap" id="lightboxMediaWrap">
+            <button class="lightbox-nav lightbox-prev" onclick="changeImage(-1)">&#8249;</button>
+            <div id="lightboxContent"></div>
+            <button class="lightbox-nav lightbox-next" onclick="changeImage(1)">&#8250;</button>
+        </div>
+        <div class="lightbox-counter" id="lightboxCounter">1 / 12</div>
+    </div>
+
+    <!-- ===== PRECIOS ===== -->
+    <section class="prices" id="prices">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Precios</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="prices-grid">
+            <div class="price-card fade-in">
+                <div class="price-header">
+                    <img src="https://ik.imagekit.io/arancel/323.jpeg" alt="Paquete Minimal">
+                    <div class="price-header-overlay">
+                        <span class="price-name">Paquete "Minimal"</span>
+                        <span class="price-amount">100$</span>
+                    </div>
+                </div>
+                <div class="price-body">
+                    <div class="price-feature"><span class="price-feature-label">Duracion</span><span class="price-feature-value">1 Hora</span></div>
+                    <div class="price-feature"><span class="price-feature-label">Numero de Fotos</span><span class="price-feature-value">20-40</span></div>
+                    <div class="price-feature"><span class="price-feature-label">Consulta de Estilo</span><span class="price-feature-value">Incluida</span></div>
+                    <a href="#contact" class="price-btn">Reservar</a>
+                </div>
+            </div>
+            <div class="price-card featured fade-in">
+                <div class="price-header">
+                    <img src="https://ik.imagekit.io/arancel/324.jpeg" alt="Paquete Standard">
+                    <div class="price-header-overlay">
+                        <span class="price-name">Paquete "Standard"</span>
+                        <span class="price-amount">200$</span>
+                    </div>
+                </div>
+                <div class="price-body">
+                    <div class="price-feature"><span class="price-feature-label">Duracion</span><span class="price-feature-value">2 Horas</span></div>
+                    <div class="price-feature"><span class="price-feature-label">Numero de Fotos</span><span class="price-feature-value">50-70</span></div>
+                    <div class="price-feature"><span class="price-feature-label">Consulta de Estilo</span><span class="price-feature-value">Incluida</span></div>
+                    <a href="#contact" class="price-btn">Reservar</a>
+                </div>
+            </div>
+            <div class="price-card fade-in">
+                <div class="price-header">
+                    <img src="https://ik.imagekit.io/arancel/325.jpeg" alt="Paquete Maximum">
+                    <div class="price-header-overlay">
+                        <span class="price-name">Paquete "Maximum"</span>
+                        <span class="price-amount">250$</span>
+                    </div>
+                </div>
+                <div class="price-body">
+                    <div class="price-feature"><span class="price-feature-label">Duracion</span><span class="price-feature-value">2+ Horas</span></div>
+                    <div class="price-feature"><span class="price-feature-label">Numero de Fotos</span><span class="price-feature-value">Todas</span></div>
+                    <div class="price-feature"><span class="price-feature-label">Consulta de Estilo</span><span class="price-feature-value">Premium</span></div>
+                    <a href="#contact" class="price-btn">Reservar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRESENTACION ARACELYS ===== -->
+    <section class="testimonials">
+        <div class="testimonial-card fade-in">
+            <img src="URL_AQUI_IMAGEN_TESTIMONIO_ARACELYS" alt="Aracelys Hernandez" class="testimonial-avatar">
+            <h3 class="testimonial-name">Aracelys Hernandez</h3>
+            <p class="testimonial-text">"Para mi, la fotografia no es solo capturar una imagen, es preservar una emocion, un instante que nunca volvera. Cada sesion es una historia unica y mi compromiso es contarla con luz, color y autenticidad. Gracias por confiar en mi trabajo y permitirme ser parte de tus momentos mas especiales."</p>
+        </div>
+        <div class="testimonial-nav">
+            <div class="testimonial-dot active"></div>
+            <div class="testimonial-dot"></div>
+            <div class="testimonial-dot"></div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="https://ik.imagekit.io/arancel/logoprincipal.png" alt="Araleenciel">
+                </a>
+                <p>aracelys.hernandez.photo@gmail.com</p>
+                <p>+1 (809) 123 4567</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegacion</h4>
+                <ul>
+                    <li><a href="#about">Sobre Mi</a></li>
+                    <li><a href="#projects">Proyectos</a></li>
+                    <li><a href="#prices">Precios</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/araleenciel/" target="_blank" title="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="https://wa.me/18091234567" target="_blank" title="WhatsApp">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Mantente en Contacto</h4>
+                <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+                    <input type="email" placeholder="Tu correo electronico" required>
+                    <button type="submit">Suscribirse</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> Aracelys Hernandez Photography. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== SCROLL REVEAL =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ===== HERO SLIDER (cambio cada 2.5s) =====
+        (function initHeroSlider() {
+            const slides = document.querySelectorAll('.hero-slide');
+            if (!slides.length) return;
+            let current = 0;
+
+            setInterval(() => {
+                slides[current].classList.remove('active');
+                current = (current + 1) % slides.length;
+                slides[current].classList.add('active');
+            }, 2500);
+        })();
+
+        // ===== COLLAGE LIGHTBOX =====
+        let collageItems = [];
+        let currentIndex = 0;
+
+        function initCollage() {
+            collageItems = Array.from(document.querySelectorAll('.series-item')).map(item => ({
+                src: item.dataset.src,
+                title: item.dataset.title,
+                type: item.dataset.type || 'image',
+                poster: item.dataset.poster || ''
+            }));
+
+            document.querySelectorAll('.series-item').forEach((item, index) => {
+                item.addEventListener('click', () => openLightbox(index));
+            });
+        }
+
+        function openLightbox(index) {
+            currentIndex = index;
+            const item = collageItems[currentIndex];
+            const contentDiv = document.getElementById('lightboxContent');
+            const titleDiv = document.getElementById('lightboxTitle');
+            const counterDiv = document.getElementById('lightboxCounter');
+
+            titleDiv.textContent = item.title;
+            counterDiv.textContent = (currentIndex + 1) + ' / ' + collageItems.length;
+
+            if (item.type === 'video') {
+                contentDiv.innerHTML = '<video src="' + item.src + '" controls autoplay poster="' + item.poster + '" style="max-width:100%;max-height:78vh;border-radius:3px;"></video>';
+            } else {
+                contentDiv.innerHTML = '<img src="' + item.src + '" alt="' + item.title + '" style="max-width:100%;max-height:78vh;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,0.5);">';
+            }
+
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+            document.getElementById('lightboxContent').innerHTML = '';
+        }
+
+        function changeImage(dir) {
+            if (collageItems.length === 0) return;
+            currentIndex = (currentIndex + dir + collageItems.length) % collageItems.length;
+            openLightbox(currentIndex);
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') changeImage(-1);
+            if (e.key === 'ArrowRight') changeImage(1);
+        });
+
+        initCollage();
+
+        // ===== NAVBAR =====
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            navbar.style.boxShadow = window.pageYOffset > 100 ? '0 2px 20px rgba(93,173,226,0.15)' : 'none';
+        });
+
+        // ===== NEWSLETTER =====
+        function handleSubscribe(e) {
+            e.preventDefault();
+            alert('Gracias por suscribirte! Te enviaremos novedades a: ' + e.target.querySelector('input').value);
+            e.target.reset();
+        }
+
+        // ===== ACTIVE NAV =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (pageYOffset >= s.offsetTop - 250) current = s.getAttribute('id'); });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+            });
+        });
+    
+        // ===== PARTICULAS ARCOIRIS (caída suave) =====
+        (function initRainbowParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h, particles = [];
+            const COLORS = [
+                'rgba(255, 80, 120, 0.55)',
+                'rgba(255, 160, 60, 0.5)',
+                'rgba(255, 220, 80, 0.5)',
+                'rgba(80, 220, 140, 0.5)',
+                'rgba(80, 180, 255, 0.55)',
+                'rgba(160, 100, 255, 0.5)',
+                'rgba(255, 100, 200, 0.5)'
+            ];
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function spawn() {
+                const count = Math.min(28, Math.floor(w / 50));
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h - h,
+                        r: 2 + Math.random() * 3.5,
+                        vy: 0.25 + Math.random() * 0.45,
+                        vx: (Math.random() - 0.5) * 0.3,
+                        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                        wobble: Math.random() * Math.PI * 2,
+                        wobbleSpeed: 0.008 + Math.random() * 0.012
+                    });
+                }
+            }
+            spawn();
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                for (const p of particles) {
+                    p.wobble += p.wobbleSpeed;
+                    p.x += p.vx + Math.sin(p.wobble) * 0.35;
+                    p.y += p.vy;
+                    if (p.y > h + 20) {
+                        p.y = -20;
+                        p.x = Math.random() * w;
+                    }
+                    if (p.x < -20) p.x = w + 20;
+                    if (p.x > w + 20) p.x = -20;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+    </script>
+
+
+<script>
+/* Mobile accidental-zoom protection */
+(function () {
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+  if (!isTouchDevice) return;
+
+  document.addEventListener('gesturestart', function (e) {
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('gesturechange', function (e) {
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('gestureend', function (e) {
+    e.preventDefault();
+  }, { passive: false });
+
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', function (e) {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 300) {
+      e.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+})();
+</script>
+
+</body>
+</html>
