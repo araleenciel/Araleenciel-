@@ -31,7 +31,24 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+            background: transparent;
+        }
+
+
+        /* Scrollbar oculta (sigue pudiendo hacer scroll) */
+        html {
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge legacy */
+        }
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            width: 0 !important;
+            height: 0 !important;
+            display: none !important;
+            background: transparent !important;
+        }
 
         body {
             font-family: var(--font-body);
@@ -40,6 +57,164 @@
             line-height: 1.6;
             overflow-x: hidden;
             font-weight: 600;
+        }
+
+
+        /* ===== PANTALLA DE BIENVENIDA / LOADER ===== */
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            overflow: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .page-loader.is-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .page-loader-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 55% at 50% 35%, rgba(93,173,226,0.14) 0%, transparent 65%),
+                radial-gradient(ellipse 45% 40% at 15% 85%, rgba(174,214,241,0.35) 0%, transparent 55%),
+                radial-gradient(ellipse 40% 35% at 90% 15%, rgba(240,247,255,0.9) 0%, transparent 50%),
+                #ffffff;
+        }
+        .page-loader-orbs {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .page-loader-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(48px);
+            opacity: 0.55;
+            animation: loaderOrbFloat 9s ease-in-out infinite;
+        }
+        .page-loader-orb.o1 {
+            width: 240px; height: 240px;
+            left: 8%; top: 12%;
+            background: rgba(93, 173, 226, 0.35);
+            animation-delay: 0s;
+        }
+        .page-loader-orb.o2 {
+            width: 180px; height: 180px;
+            right: 10%; top: 22%;
+            background: rgba(174, 214, 241, 0.55);
+            animation-delay: -2.5s;
+        }
+        .page-loader-orb.o3 {
+            width: 200px; height: 200px;
+            left: 38%; bottom: 8%;
+            background: rgba(52, 152, 219, 0.18);
+            animation-delay: -4.5s;
+        }
+        @keyframes loaderOrbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(14px, -18px) scale(1.06); }
+            66% { transform: translate(-12px, 10px) scale(0.96); }
+        }
+        .page-loader-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 24px;
+            max-width: 420px;
+        }
+        .page-loader-logo {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid var(--color-border, #d6eaf8);
+            box-shadow: 0 12px 32px rgba(93,173,226,0.18);
+            animation: loaderLogoIn 0.85s ease both;
+        }
+        .page-loader-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        @keyframes loaderLogoIn {
+            from { opacity: 0; transform: scale(0.9) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .page-loader-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--color-primary-dark, #3498DB);
+            margin-bottom: 10px;
+            animation: loaderFadeUp 0.8s ease 0.12s both;
+        }
+        .page-loader-brand {
+            font-size: clamp(28px, 7vw, 38px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-text, #1a1a2e);
+            line-height: 1.15;
+            margin-bottom: 12px;
+            animation: loaderFadeUp 0.85s ease 0.22s both;
+        }
+        .page-loader-brand span {
+            color: var(--color-text, #1a1a2e);
+            background: none;
+            -webkit-background-clip: initial;
+            background-clip: initial;
+        }
+        .page-loader-sub {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-light, #4a4a6a);
+            letter-spacing: 0.4px;
+            margin-bottom: 30px;
+            animation: loaderFadeUp 0.85s ease 0.32s both;
+        }
+        @keyframes loaderFadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-loader-bar-wrap {
+            width: min(220px, 68vw);
+            margin: 0 auto;
+            height: 3px;
+            border-radius: 3px;
+            background: #e8f1f8;
+            overflow: hidden;
+            animation: loaderFadeUp 0.85s ease 0.4s both;
+        }
+        .page-loader-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #5DADE2, #3498DB);
+            transition: width 0.25s ease;
+        }
+        .page-loader-pct {
+            margin-top: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--color-text-light, #4a4a6a);
+            animation: loaderFadeUp 0.85s ease 0.45s both;
+        }
+        body.is-loading {
+            overflow: hidden;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .page-loader-orb { animation: none; }
         }
 
         /* ===== NAV ===== */
@@ -92,9 +267,9 @@
         }
         .nav-links a {
             text-decoration: none;
-            color: var(--color-text-light);
+            color: #2c2c44;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 2.5px;
             text-transform: uppercase;
             transition: color 0.3s;
@@ -290,6 +465,69 @@
             margin-top: 8px;
         }
 
+
+        /* Señal de scroll centrada en el hero */
+        .scroll-hint {
+            position: absolute;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
+            z-index: 6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            opacity: 0.1;
+            text-decoration: none;
+            pointer-events: auto;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .scroll-hint.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-50%) translateY(8px);
+        }
+        .scroll-hint-text {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+        }
+        .scroll-hint-icon {
+            width: 24px;
+            height: 38px;
+            border: 2px solid rgba(255,255,255,0.95);
+            border-radius: 14px;
+            position: relative;
+            box-shadow: none;
+        }
+        .scroll-hint-icon::after {
+            content: '';
+            position: absolute;
+            top: 7px;
+            left: 50%;
+            width: 4px;
+            height: 8px;
+            margin-left: -2px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.95);
+            animation: scrollHintPulse 1.6s ease-in-out infinite;
+        }
+        @keyframes scrollHintPulse {
+            0%   { transform: translateY(0); opacity: 1; }
+            70%  { transform: translateY(12px); opacity: 0.15; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-hint-icon::after { animation: none; }
+        }
+        @media (max-width: 768px) {
+            .scroll-hint { bottom: 18px; }
+            .scroll-hint-text { font-size: 9px; letter-spacing: 2px; }
+        }
+
         /* ===== SECCIONES ===== */
         section { padding: 90px 50px; }
         .section-header { display: flex; align-items: center; gap: 25px; margin-bottom: 50px; }
@@ -304,11 +542,100 @@
         .about-img-secondary { width: 55%; height: 310px; object-fit: cover; border-radius: 250px; position: absolute; top: 0; right: 0;transform: scale(0.7); }
         .about-content h3 { font-size: 24px; font-weight: 800; margin-bottom: 20px; color: var(--color-text); text-transform: uppercase; letter-spacing: 2px; }
         .about-content p { font-size: 13px; font-weight: 600; color: var(--color-text-light); margin-bottom: 18px; line-height: 1.9; text-align: justify; }
-        .about-tech { margin-top: 25px; padding: 25px; background: var(--color-bg-warm); border-left: 4px solid var(--color-primary); border-radius: 0 3px 3px 0; }
-        .about-tech h4 { font-size: 12px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--color-primary-dark); margin-bottom: 15px; }
-        .tech-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; list-style: none; }
-        .tech-list li { font-size: 12px; font-weight: 600; color: var(--color-text-light); padding-left: 18px; position: relative; }
-        .tech-list li::before { content: '>'; position: absolute; left: 0; color: var(--color-primary); font-weight: 900; }
+        .about-tech {
+            margin-top: 28px;
+            padding: 22px 20px;
+            background: var(--color-bg-warm);
+            border-left: 4px solid var(--color-primary);
+            border-radius: 0 10px 10px 0;
+        }
+        .about-tech h4 {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--color-primary-dark);
+            margin-bottom: 16px;
+        }
+        .promise-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+        }
+        .promise-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.72);
+            border: 1px solid transparent;
+            opacity: 0.45;
+            transform: translateX(0) scale(0.98);
+            transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.55s ease, background 0.55s ease, box-shadow 0.55s ease;
+            cursor: default;
+        }
+        .promise-item.is-active {
+            opacity: 1;
+            transform: translateX(4px) scale(1);
+            background: #ffffff;
+            border-color: rgba(93, 173, 226, 0.35);
+            box-shadow: 0 8px 22px rgba(93, 173, 226, 0.12);
+        }
+        .promise-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(93, 173, 226, 0.14);
+            color: var(--color-primary-dark);
+            transition: transform 0.55s ease, background 0.55s ease;
+        }
+        .promise-item.is-active .promise-icon {
+            transform: scale(1.08);
+            background: rgba(93, 173, 226, 0.22);
+        }
+        .promise-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .promise-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--color-text);
+            line-height: 1.35;
+        }
+        .promise-dots {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 14px;
+        }
+        .promise-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #c5d5e4;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .promise-dot.is-active {
+            background: var(--color-primary);
+            transform: scale(1.25);
+        }
 
         /* ===== PROYECTOS - FILAS EDITORIALES POR SERIE ===== */
         .projects { background: var(--color-bg-warm); }
@@ -510,53 +837,639 @@
             text-transform: uppercase;
         }
 
-        /* ===== PRECIOS ===== */
-        .prices { background: var(--color-bg); }
-        .prices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1100px; margin: 0 auto; }
-        .price-card {
-            border: 2px solid var(--color-border); border-radius: 3px; overflow: hidden;
+        /* ===== INSTAGRAM ACTIVO (PROYECTOS) ===== */
+        .ig-showcase {
+            margin-bottom: 52px;
+            padding: 32px;
+            background: #ffffff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            box-shadow: 0 12px 35px rgba(93,173,226,0.08);
+        }
+        .ig-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .ig-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .ig-avatar-ring {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            padding: 2.5px;
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            flex-shrink: 0;
+        }
+        .ig-avatar-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+            display: block;
+        }
+        .ig-profile-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .ig-handle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .ig-handle {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--color-text);
+            letter-spacing: 0.5px;
+        }
+        .ig-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(39, 174, 96, 0.1);
+            color: #1e8449;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .ig-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #27ae60;
+            animation: igPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes igPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.3); }
+        }
+        .ig-subtext {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text-light);
+        }
+        .ig-header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .ig-btn-outline,
+        .ig-btn-dm {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .ig-btn-outline {
+            border: 1.5px solid var(--color-border);
+            color: var(--color-text);
+            background: #ffffff;
+        }
+        .ig-btn-outline:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary-dark);
+        }
+        .ig-btn-dm {
+            border: 1.5px solid transparent;
+            color: #ffffff;
+            background: linear-gradient(135deg, #e1306c, #833ab4);
+        }
+        .ig-btn-dm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(225, 48, 108, 0.28);
+        }
+        .ig-btn-outline svg,
+        .ig-btn-dm svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .ig-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+        .ig-post-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            text-decoration: none;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 8px 22px rgba(26, 26, 46, 0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            color: inherit;
+        }
+        .ig-post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 36px rgba(93, 173, 226, 0.22);
+        }
+        .ig-post-media {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: #dce9f5;
+        }
+        .ig-post-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.55s ease;
+        }
+        .ig-post-card:hover .ig-post-media img {
+            transform: scale(1.06);
+        }
+        .ig-post-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+        .ig-post-badge svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+        }
+        .ig-post-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 22, 40, 0.05) 40%, rgba(10, 22, 40, 0.78) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 14px;
+            z-index: 3;
+            color: #ffffff;
+            pointer-events: none;
+        }
+        .ig-post-card:hover .ig-post-overlay {
+            opacity: 1;
+        }
+        .ig-post-caption {
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .ig-post-link-hint {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--color-primary-light);
+        }
+
+        /* Comentario fijo en la parte inferior de la tarjeta */
+        .ig-post-footer {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 12px 14px;
+            background: #ffffff;
+            border-top: 1px solid var(--color-border);
+            min-height: 68px;
+        }
+        .ig-comment-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .ig-comment-body {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+            height: 42px;
+        }
+        .ig-comment-slide {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 2px;
+            opacity: 0;
+            transform: translateY(5px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            pointer-events: none;
+        }
+        .ig-comment-slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .ig-comment-author {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--color-primary-dark);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ig-comment-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            white-space: normal;
+        }
+        .ig-comment-dots {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex-shrink: 0;
+            align-self: center;
+            padding-top: 2px;
+        }
+        .ig-comment-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #c5d5e4;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .ig-comment-dot.active {
+            background: var(--color-primary);
+            transform: scale(1.3);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ig-live-dot {
+                animation: none;
+            }
+            .ig-comment-slide {
+                transition: none;
+            }
+        }
+
+        /* ===== SERVICIOS ===== */
+        .services { background: var(--color-bg); }
+        .services-intro {
+            max-width: 720px;
+            margin: -22px auto 42px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-light);
+            line-height: 1.8;
+        }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1120px; margin: 0 auto; }
+        .service-card {
+            border: 2px solid var(--color-border); border-radius: 4px; overflow: hidden;
             transition: transform 0.3s, box-shadow 0.3s; background: white;
+            display: flex; flex-direction: column;
         }
-        .price-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(93,173,226,0.12); }
-        .price-card.featured { border-color: var(--color-primary); transform: scale(1.04); }
-        .price-card.featured:hover { transform: scale(1.04) translateY(-8px); }
-        .price-header { position: relative; height: 170px; overflow: hidden; }
-        .price-header img { width: 100%; height: 100%; object-fit: cover; }
-        .price-header-overlay {
-            position: absolute; inset: 0; background: rgba(26,26,46,0.45);
-            display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(93,173,226,0.14); }
+        .service-card.featured { border-color: var(--color-primary); transform: scale(1.03); }
+        .service-card.featured:hover { transform: scale(1.03) translateY(-8px); }
+        .service-header { position: relative; height: 180px; overflow: hidden; }
+        .service-header img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .service-card:hover .service-header img { transform: scale(1.06); }
+        .service-header-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(10,22,40,0.32) 0%, rgba(10,22,40,0.72) 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: white; text-align: center; padding: 16px;
         }
-        .price-name { font-size: 14px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
-        .price-amount { font-size: 38px; font-weight: 900; }
-        .price-body { padding: 28px; }
-        .price-feature { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 2px solid var(--color-border); font-size: 12px; }
-        .price-feature:last-child { border-bottom: none; }
-        .price-feature-label { color: var(--color-text-light); text-transform: uppercase; letter-spacing: 1px; font-size: 10px; font-weight: 700; }
-        .price-feature-value { color: var(--color-text); font-weight: 800; }
-        .price-btn {
-            display: block; width: 100%; padding: 14px; margin-top: 18px;
-            border: 2px solid var(--color-primary-dark); background: transparent;
-            color: var(--color-primary-dark); text-align: center; text-decoration: none;
-            font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
-            transition: all 0.4s; cursor: pointer; border-radius: 2px;
+        .service-tag {
+            font-size: 9px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase;
+            padding: 4px 12px; border-radius: 999px;
+            background: rgba(93, 173, 226, 0.28); border: 1px solid rgba(255,255,255,0.45);
+            margin-bottom: 10px;
         }
-        .price-btn:hover { background: var(--color-primary); border-color: var(--color-primary); color: white; }
-        .price-card.featured .price-btn { background: var(--color-primary); border-color: var(--color-primary); color: white; }
-        .price-card.featured .price-btn:hover { background: var(--color-primary-dark); }
+        .service-name { font-size: 19px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+        .service-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+        .service-desc {
+            font-size: 12px; font-weight: 600; color: var(--color-text-light);
+            line-height: 1.7; margin-bottom: 14px;
+        }
+        .service-feature { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--color-border); font-size: 12px; gap: 10px; }
+        .service-feature:last-of-type { border-bottom: none; }
+        .service-feature-label { color: var(--color-text-light); text-transform: uppercase; letter-spacing: 1px; font-size: 10px; font-weight: 700; }
+        .service-feature-value { color: var(--color-text); font-weight: 800; text-align: right; }
+        .service-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+        .service-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 13px 10px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .service-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+        .service-btn-dm {
+            border: 1.5px solid #c13584;
+            background: transparent;
+            color: #c13584;
+        }
+        .service-btn-dm:hover {
+            background: linear-gradient(135deg, #e1306c, #833ab4);
+            border-color: transparent;
+            color: #ffffff;
+        }
+        .service-btn-wa {
+            border: 1.5px solid var(--color-primary-dark);
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: #ffffff;
+        }
+        .service-btn-wa:hover {
+            background: var(--color-primary-dark);
+            border-color: var(--color-primary-dark);
+        }
+
+        /* Caja de consulta directa con mensaje predeterminado editable */
+        .services-direct-box {
+            max-width: 1120px;
+            margin: 38px auto 0;
+            padding: 28px 32px;
+            background: var(--color-bg-warm);
+            border: 1.5px solid var(--color-border);
+            border-radius: 6px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+        .services-direct-info h3 {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--color-text);
+            margin-bottom: 6px;
+        }
+        .services-direct-info p {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-light);
+            margin-bottom: 12px;
+        }
+        .services-direct-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--color-border);
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text);
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.25s;
+        }
+        .services-direct-input:focus {
+            border-color: var(--color-primary-dark);
+        }
+        .services-direct-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .services-direct-actions .service-btn {
+            padding: 14px 16px;
+            font-size: 11px;
+        }
+
+        /* Toast de aviso al abrir DM */
+        .dm-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1a1a2e;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 3000;
+            max-width: calc(100vw - 32px);
+            text-align: center;
+        }
+        .dm-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
 
         /* ===== TESTIMONIOS ===== */
-        .testimonials { background: var(--color-bg-warm); padding-bottom: 70px; }
-        .testimonial-card {
-            max-width: 800px; margin: 0 auto; background: white; padding: 60px 70px;
-            border-radius: 3px; text-align: center; position: relative;
-            box-shadow: 0 10px 40px rgba(93,173,226,0.08); border: 2px solid var(--color-border);
+
+        /* ===== COMISIONES (reemplazo de tarjetas de servicios) ===== */
+        .commissions-box {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 36px;
+            background: #ffffff;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            box-shadow: 0 16px 40px rgba(93,173,226,0.1);
         }
-        .testimonial-avatar { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin: -105px auto 25px; border: 5px solid white; box-shadow: 0 5px 20px rgba(93,173,226,0.15); }
-        .testimonial-name { font-size: 20px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; color: var(--color-text); }
-        .testimonial-text { font-size: 13px; font-weight: 600; color: var(--color-text-light); line-height: 1.9; }
-        .testimonial-nav { display: flex; justify-content: center; gap: 12px; margin-top: 35px; }
-        .testimonial-dot { width: 35px; height: 3px; background: var(--color-border); cursor: pointer; transition: background 0.3s; border: none; }
-        .testimonial-dot.active { background: var(--color-primary); }
+        .commissions-lead {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--color-text);
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+        .commissions-sub {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-light);
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+        .commissions-message-wrap {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+        .commissions-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--color-primary-dark);
+            margin-bottom: 8px;
+        }
+        .commissions-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+        .commissions-actions .service-btn {
+            min-width: 220px;
+            justify-content: center;
+            padding: 14px 22px;
+        }
+        .commissions-note {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text-light);
+            letter-spacing: 0.3px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        @media (max-width: 600px) {
+            .commissions-box { padding: 28px 18px; }
+            .commissions-actions { flex-direction: column; }
+            .commissions-actions .service-btn { width: 100%; min-width: 0; }
+        }
+
+        .testimonials {
+            background: var(--color-bg-warm);
+            padding-bottom: 70px;
+        }
+        .testimonial-card {
+            position: relative;
+            max-width: 980px;
+            margin: 0 auto;
+            min-height: 420px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 16px 48px rgba(93,173,226,0.12);
+            background: #0a1628;
+        }
+        .testimonial-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 80% center;
+            display: block;
+        }
+        /* Degradado blanco: foto visible a la derecha, texto legible a la izquierda */
+        .testimonial-fade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(255,255,255,0.97) 0%,
+                rgba(255,255,255,0.94) 28%,
+                rgba(255,255,255,0.72) 48%,
+                rgba(255,255,255,0.28) 68%,
+                rgba(255,255,255,0.05) 100%
+            );
+            pointer-events: none;
+        }
+        .testimonial-content {
+            position: relative;
+            z-index: 2;
+            max-width: 520px;
+            padding: 48px 40px 48px 48px;
+            text-align: left;
+        }
+        .testimonial-label {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--color-primary-dark);
+            margin-bottom: 14px;
+        }
+        .testimonial-name {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            color: var(--color-text);
+            text-align: left;
+        }
+        .testimonial-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-light);
+            line-height: 1.85;
+            text-align: left;
+            margin: 0;
+        }
 
         /* ===== FOOTER ===== */
         .footer { background: var(--color-bg); padding: 60px 50px; border-top: 2px solid var(--color-border); }
@@ -601,11 +1514,13 @@
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 1024px) {
+            .ig-grid { grid-template-columns: repeat(3, 1fr); }
             .series-row { grid-template-columns: 1fr; gap: 16px; }
             .series-label { position: static; }
             .series-item { flex: 0 0 220px; height: 290px; }
-            .prices-grid { grid-template-columns: 1fr; max-width: 400px; }
-            .price-card.featured { transform: none; }
+            .services-grid { grid-template-columns: 1fr; max-width: 440px; }
+            .service-card.featured { transform: none; }
+            .services-direct-box { grid-template-columns: 1fr; }
             .about-container { grid-template-columns: 1fr; }
             .footer-container { grid-template-columns: 1fr 1fr; }
         }
@@ -885,18 +1800,15 @@
 
             .about-tech {
                 margin-top: 22px;
-                padding: 20px 16px;
+                padding: 18px 14px;
             }
 
-            .tech-list {
-                grid-template-columns: 1fr;
-                gap: 9px;
+            .promise-item {
+                padding: 11px 12px;
             }
 
-            .tech-list li {
-                font-size: 11px;
-                line-height: 1.45;
-                padding-left: 16px;
+            .promise-text {
+                font-size: 12px;
             }
 
             /* PROYECTOS */
@@ -1029,56 +1941,99 @@
                 letter-spacing: 2px;
             }
 
-            /* PRECIOS */
-            .prices-grid {
+            /* INSTAGRAM ACTIVO */
+            .ig-showcase {
+                padding: 20px 16px;
+                margin-bottom: 34px;
+            }
+            .ig-header {
+                margin-bottom: 18px;
+                padding-bottom: 16px;
+            }
+            .ig-header-actions {
+                width: 100%;
+            }
+            .ig-btn-outline,
+            .ig-btn-dm {
+                flex: 1;
+                justify-content: center;
+                padding: 10px 12px;
+                font-size: 9px;
+                letter-spacing: 1.2px;
+            }
+            .ig-grid {
+                display: flex;
+                gap: 12px;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 8px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .ig-grid::-webkit-scrollbar {
+                display: none;
+            }
+            .ig-post-card {
+                flex: 0 0 clamp(210px, 68vw, 250px);
+                scroll-snap-align: start;
+            }
+
+            /* SERVICIOS */
+            .services-intro {
+                margin: -12px auto 28px;
+                font-size: 12px;
+            }
+            .services-grid {
                 width: 100%;
                 max-width: 420px;
                 grid-template-columns: 1fr;
                 gap: 18px;
             }
 
-            .price-card,
-            .price-card.featured {
+            .service-card,
+            .service-card.featured {
                 width: 100%;
                 transform: none;
             }
 
-            .price-card:hover,
-            .price-card.featured:hover {
+            .service-card:hover,
+            .service-card.featured:hover {
                 transform: none;
             }
 
-            .price-header {
+            .service-header {
                 height: 155px;
             }
 
-            .price-name {
-                font-size: 12px;
-                letter-spacing: 2px;
+            .service-name {
+                font-size: 16px;
+                letter-spacing: 1.5px;
                 text-align: center;
-                padding: 0 15px;
+                padding: 0 10px;
             }
 
-            .price-amount {
-                font-size: 34px;
-            }
-
-            .price-body {
+            .service-body {
                 padding: 22px 18px;
             }
 
-            .price-feature {
+            .service-feature {
                 gap: 12px;
-                padding: 12px 0;
+                padding: 11px 0;
             }
 
-            .price-feature-label {
+            .service-feature-label {
                 font-size: 9px;
             }
 
-            .price-feature-value {
+            .service-feature-value {
                 font-size: 11px;
                 text-align: right;
+            }
+
+            .services-direct-box {
+                padding: 20px 16px;
+                margin-top: 24px;
+                gap: 16px;
             }
 
             /* TESTIMONIOS */
@@ -1088,23 +2043,44 @@
 
             .testimonial-card {
                 width: 100%;
-                padding: 50px 20px 28px;
+                min-height: 480px;
+                border-radius: 14px;
             }
 
-            .testimonial-avatar {
-                width: 76px;
-                height: 76px;
-                margin: -91px auto 22px;
+            .testimonial-photo {
+                object-position: 75% 20%;
+            }
+
+            /* En móvil: degradado de abajo hacia arriba para leer el texto */
+            .testimonial-fade {
+                background: linear-gradient(
+                    180deg,
+                    rgba(255,255,255,0.15) 0%,
+                    rgba(255,255,255,0.55) 35%,
+                    rgba(255,255,255,0.92) 62%,
+                    rgba(255,255,255,0.98) 100%
+                );
+            }
+
+            .testimonial-content {
+                max-width: none;
+                padding: 28px 22px 32px;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                min-height: 480px;
+                box-sizing: border-box;
             }
 
             .testimonial-name {
-                font-size: 17px;
-                letter-spacing: 2px;
+                font-size: 18px;
+                letter-spacing: 1.5px;
+                margin-bottom: 12px;
             }
 
             .testimonial-text {
-                font-size: 12px;
-                line-height: 1.8;
+                font-size: 13px;
+                line-height: 1.75;
             }
 
             /* FOOTER */
@@ -1233,7 +2209,7 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 999;
+            z-index: 1;
             opacity: 0.55;
             filter: blur(1.2px);
         }
@@ -1264,97 +2240,59 @@
 
 
 /* =========================================================
-   MOBILE NAVIGATION — TRUE BACKDROP GLASS
-   The menu is fixed independently from the opaque desktop navbar
-   so backdrop-filter can sample the actual page behind it.
+   MOBILE NAV — unida a la barra principal (solo redondeo inferior)
    ========================================================= */
 @media (max-width: 768px) {
 
-  /* Keep the desktop navbar from blocking the backdrop of the glass menu */
   .navbar {
-    background: rgba(255,255,255,0.96);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    background: rgba(255,255,255,0.98);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: none;
+    box-shadow: none;
+    /* espacio visual para la fila de links debajo */
   }
 
   .mobile-nav-links {
     position: fixed;
-    top: calc(64px + env(safe-area-inset-top) + 7px);
-    left: 10px;
-    right: 10px;
-    z-index: 2000;
+    top: calc(64px + env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    z-index: 1000;
 
     display: flex !important;
     align-items: center;
     justify-content: center;
     gap: 0;
 
-    min-height: 50px;
-    padding: 6px;
+    min-height: 44px;
+    padding: 4px 8px 8px;
 
-    /*
-      Very light glass tint.
-      The blur comes from backdrop-filter, not from the background color.
-    */
-    background: rgba(255,255,255,0.075);
+    background: rgba(255, 255, 255, 0.98);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
 
-    border: 1px solid rgba(255,255,255,0.82);
-    border-radius: 18px;
+    /* Solo esquinas inferiores redondas — se une a la barra superior */
+    border: none;
+    border-bottom: 1px solid rgba(26, 26, 46, 0.08);
+    border-radius: 0 0 18px 18px;
 
-    -webkit-backdrop-filter: blur(5px) saturate(140%);
-    backdrop-filter: blur(5px) saturate(140%);
-
-    box-shadow:
-      0 8px 30px rgba(0,0,0,0.14),
-      inset 0 1px 0 rgba(255,255,255,0.62),
-      inset 0 -1px 0 rgba(255,255,255,0.16);
+    box-shadow: 0 10px 24px rgba(10, 22, 40, 0.08);
 
     overflow: hidden;
     white-space: nowrap;
-    isolation: isolate;
 
-    /* Prevent browser touch/selection effects on the navigation itself */
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
     user-select: none;
     -webkit-user-select: none;
   }
 
-  /* Fine grain/noise */
-  .mobile-nav-links::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.17;
-    mix-blend-mode: soft-light;
-
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
-  }
-
-  /* Glass reflection */
+  /* Sin ruido ni reflejo extra: queda limpio unido al header */
+  .mobile-nav-links::after,
   .mobile-nav-links::before {
-    content: "";
-    position: absolute;
-    inset: 1px;
-    z-index: 0;
-    pointer-events: none;
-    border-radius: 17px;
-
-    background:
-      linear-gradient(
-        115deg,
-        rgba(255,255,255,0.16) 0%,
-        transparent 30%,
-        transparent 70%,
-        rgba(255,255,255,0.07) 100%
-      );
-
-    box-shadow:
-      inset 0 1px 1px rgba(255,255,255,0.30),
-      inset 0 0 20px rgba(255,255,255,0.05);
+    display: none !important;
+    content: none !important;
   }
 
   .mobile-nav-links a {
@@ -1363,46 +2301,41 @@
 
     flex: 1 1 0;
     min-width: 0;
-    min-height: 36px;
+    min-height: 34px;
 
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
 
-    padding: 5px 9px;
+    padding: 6px 8px;
 
-    color: rgba(139, 193, 255, 0.98) !important;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.045em;
+    color: #1a1a2e !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     text-decoration: none;
+    text-shadow: none;
 
-    text-shadow:
-      0 1px 4px rgba(0,0,0,0.40),
-      0 0 8px rgba(255,255,255,0.10);
+    border-radius: 10px;
 
-    border-radius: 11px;
-
-    /* Remove the blue tap/selection flash */
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
     outline: none;
 
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
   .mobile-nav-links a + a::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 25%;
+    top: 28%;
     width: 1px;
-    height: 50%;
-    background: rgba(255,255,255,0.34);
+    height: 44%;
+    background: rgba(26, 26, 46, 0.10);
     pointer-events: none;
   }
 
-  /* No blue focus/tap block */
   .mobile-nav-links a:focus,
   .mobile-nav-links a:focus-visible,
   .mobile-nav-links a:active {
@@ -1412,47 +2345,46 @@
 
   .mobile-nav-links a:hover,
   .mobile-nav-links a:focus-visible {
-    color: #fff !important;
-    background: rgba(255,255,255,0.09);
+    color: #1a6fb5 !important;
+    background: rgba(93, 173, 226, 0.14);
+  }
+
+  .mobile-nav-links a.active {
+    color: #1a6fb5 !important;
+    background: rgba(93, 173, 226, 0.18);
   }
 
   .mobile-nav-links a:active {
-    background: rgba(255,255,255,0.06);
+    background: rgba(93, 173, 226, 0.22);
     transform: none;
   }
 
+  /* Hero baja un poco para no quedar bajo el bloque navbar + links */
   .hero {
-    padding-top: 78px !important;
+    padding-top: calc(64px + 44px + env(safe-area-inset-top)) !important;
   }
 }
 
 /* Small phones */
 @media (max-width: 380px) {
   .mobile-nav-links {
-    top: calc(64px + env(safe-area-inset-top) + 6px);
-    left: 6px;
-    right: 6px;
-    min-height: 47px;
-    padding: 5px;
-    border-radius: 16px;
-
-    -webkit-backdrop-filter: blur(35px) saturate(140%);
-    backdrop-filter: blur(35px) saturate(140%);
-  }
-
-  .mobile-nav-links::before {
-    border-radius: 15px;
+    top: calc(64px + env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    min-height: 42px;
+    padding: 3px 6px 7px;
+    border-radius: 0 0 16px 16px;
   }
 
   .mobile-nav-links a {
-    min-height: 34px;
-    padding: 5px;
-    font-size: 9px;
-    letter-spacing: 0.025em;
+    min-height: 32px;
+    padding: 5px 4px;
+    font-size: 10px;
+    letter-spacing: 0.01em;
   }
 
   .hero {
-    padding-top: 74px !important;
+    padding-top: calc(64px + 42px + env(safe-area-inset-top)) !important;
   }
 }
 
@@ -1490,7 +2422,29 @@
 
 </style>
 </head>
-<body>
+<body class="is-loading">
+    <!-- ===== LOADER / BIENVENIDA ===== -->
+    <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Cargando página">
+        <div class="page-loader-bg"></div>
+        <div class="page-loader-orbs" aria-hidden="true">
+            <span class="page-loader-orb o1"></span>
+            <span class="page-loader-orb o2"></span>
+            <span class="page-loader-orb o3"></span>
+        </div>
+        <div class="page-loader-content">
+            <div class="page-loader-logo">
+                <img src="https://ik.imagekit.io/arancel/logoprincipal.png" alt="Araleenciel">
+            </div>
+            <p class="page-loader-title">Bienvenido a</p>
+            <h1 class="page-loader-brand"><span>Araleenciel</span></h1>
+            <p class="page-loader-sub">Fotografía con luz, color y emoción</p>
+            <div class="page-loader-bar-wrap">
+                <div class="page-loader-bar" id="pageLoaderBar"></div>
+            </div>
+            <div class="page-loader-pct"><span id="pageLoaderPct">0</span>%</div>
+        </div>
+    </div>
+
     <canvas id="particles-canvas"></canvas>
 
     <!-- ===== NAV ===== -->
@@ -1498,7 +2452,7 @@
         <div class="mobile-nav-links" aria-label="Navegación móvil">
           <a href="#about">Sobre mí</a>
           <a href="#projects">Proyectos</a>
-          <a href="#prices">Precios</a>
+          <a href="#comisiones">Comisiones</a>
           <a href="#contact">Contactos</a>
         </div>
 
@@ -1515,14 +2469,14 @@
         </div>
         <div class="nav-right">
             <ul class="nav-links">
-                <li><a href="#prices">Precios</a></li>
+                <li><a href="#comisiones">Comisiones</a></li>
                 <li><a href="#contact">Contacto</a></li>
             </ul>
             <div class="social-nav">
-                <a href="https://www.instagram.com/araleenciel/" target="_blank" title="Instagram">
+                <a href="https://www.instagram.com/araleenciel/" target="_blank" rel="noopener noreferrer" title="Instagram @araleenciel">
                     <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
                 </a>
-                <a href="https://wa.me/18091234567" target="_blank" title="WhatsApp">
+                <a href="https://wa.me/18091234567" target="_blank" rel="noopener noreferrer" title="WhatsApp" data-wa-link>
                     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 </a>
             </div>
@@ -1558,13 +2512,18 @@
         <div class="hero-content">
             <h1 class="hero-name">Aracelys<br>Hernandez</h1>
             <p class="hero-subtitle">Tu Fotografa</p>
-            <a href="#contact" class="btn-primary">Contactar</a>
+            <a href="#comisiones" class="btn-primary">Consultar Comisiones</a>
             <div class="hero-stats">
                 <div class="stat-item"><span class="stat-number">7+</span><span class="stat-label">Experiencia</span></div>
                 <div class="stat-item"><span class="stat-number">48</span><span class="stat-label">Clientes</span></div>
                 <div class="stat-item"><span class="stat-number">128</span><span class="stat-label">Sesiones</span></div>
             </div>
         </div>
+
+        <a href="#about" class="scroll-hint" id="scrollHint" aria-label="Desliza hacia arriba para ver más">
+            <span class="scroll-hint-text">Desliza</span>
+            <span class="scroll-hint-icon" aria-hidden="true"></span>
+        </a>
     </section>
 
     <!-- ===== SOBRE MI ===== -->
@@ -1582,18 +2541,33 @@
                 <p>Soy fotografa profesional apasionada por capturar la esencia de cada momento. Mi trabajo abarca desde retratos intimos hasta grandes eventos, colaborando con marcas reconocidas y clientes particulares que buscan algo mas que una simple fotografia.</p>
                 <p>Con 7 anos de experiencia en la industria, he desarrollado un estilo visual que combina la luz natural con tecnicas de post-procesado avanzadas. Mi objetivo es crear imagenes que no solo se vean bien, sino que evoquen emociones autenticas y perduren en el tiempo.</p>
                 <p>Asisto regularmente a seminarios y talleres de retoque fotografico para mantenerme a la vanguardia de las ultimas tendencias. Amo la naturaleza y por eso armonizo cada sesion con el entorno que nos rodea. Si deseas contratar mis servicios, contactame y conversemos los detalles de tu proyecto.</p>
-                <div class="about-tech">
-                    <h4>Especificaciones Tecnicas</h4>
-                    <ul class="tech-list">
-                        <li>Camara: Sony A7R IV / Canon R5</li>
-                        <li>Opticas: 35mm, 50mm, 85mm, 70-200mm</li>
-                        <li>Iluminacion: Godox AD600Pro, Softboxes</li>
-                        <li>Edicion: Lightroom + Photoshop CC</li>
-                        <li>Formato: RAW + JPEG HQ</li>
-                        <li>Resolucion: Entrega en 4K/Print</li>
-                        <li>Colorimetria: Calibracion X-Rite</li>
-                        <li>Backup: Dual SSD + Cloud</li>
+                <div class="about-tech" id="aboutPromises">
+                    <h4>Lo que recibes</h4>
+                    <ul class="promise-list">
+                        <li class="promise-item is-active" data-promise="0">
+                            <span class="promise-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h14"/></svg>
+                            </span>
+                            <span class="promise-text">Entrega en alta resolución</span>
+                        </li>
+                        <li class="promise-item" data-promise="1">
+                            <span class="promise-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12a8 8 0 0 1 8-8M20 12a8 8 0 0 1-8 8"/></svg>
+                            </span>
+                            <span class="promise-text">Edición profesional</span>
+                        </li>
+                        <li class="promise-item" data-promise="2">
+                            <span class="promise-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>
+                            </span>
+                            <span class="promise-text">Respaldo seguro de tus archivos</span>
+                        </li>
                     </ul>
+                    <div class="promise-dots" aria-hidden="true">
+                        <button type="button" class="promise-dot is-active" data-promise-dot="0" aria-label="1"></button>
+                        <button type="button" class="promise-dot" data-promise-dot="1" aria-label="2"></button>
+                        <button type="button" class="promise-dot" data-promise-dot="2" aria-label="3"></button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1605,6 +2579,35 @@
             <div class="section-header fade-in">
                 <h2 class="section-title">Proyectos</h2>
                 <div class="section-line"></div>
+            </div>
+
+            <!-- Instagram Activo con últimas publicaciones y comentarios flotantes -->
+            <div class="ig-showcase fade-in" id="igShowcase">
+                <div class="ig-header">
+                    <div class="ig-profile">
+                        <div class="ig-avatar-ring">
+                            <img src="https://ik.imagekit.io/arancel/808501254_18069931991752099_1172092219998358095_n.jpg" alt="Aracelys Hernandez Instagram">
+                        </div>
+                        <div class="ig-profile-meta">
+                            <div class="ig-handle-row">
+                                <span class="ig-handle">@araleenciel</span>
+                                <span class="ig-live-badge"><span class="ig-live-dot"></span> Instagram Activo</span>
+                            </div>
+                            <span class="ig-subtext">Últimas publicaciones recientes · Toca cualquiera para abrir en Instagram</span>
+                        </div>
+                    </div>
+                    <div class="ig-header-actions">
+                        <a href="https://www.instagram.com/araleenciel/" target="_blank" rel="noopener noreferrer" class="ig-btn-outline">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                            Ver Perfil
+                        </a>
+                        <a href="https://ig.me/m/araleenciel" target="_blank" rel="noopener noreferrer" class="ig-btn-dm" data-dm-link data-dm-message="Hola Ara! Vi tus últimas publicaciones en Instagram y estoy interesado en hacer una sesión contigo.">
+                            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                            Enviar DM
+                        </a>
+                    </div>
+                </div>
+                <div class="ig-grid" id="igGrid" aria-live="polite"></div>
             </div>
 
             <!-- Fila: Rocket Queen -->
@@ -1799,72 +2802,55 @@
         <div class="lightbox-counter" id="lightboxCounter">1 / 12</div>
     </div>
 
-    <!-- ===== PRECIOS ===== -->
-    <section class="prices" id="prices">
+    <!-- ===== COMISIONES ===== -->
+    <section class="services" id="comisiones">
         <div class="section-header fade-in">
-            <h2 class="section-title">Precios</h2>
+            <h2 class="section-title">Comisiones</h2>
             <div class="section-line"></div>
         </div>
-        <div class="prices-grid">
-            <div class="price-card fade-in">
-                <div class="price-header">
-                    <img src="https://ik.imagekit.io/arancel/323.jpeg" alt="Paquete Minimal">
-                    <div class="price-header-overlay">
-                        <span class="price-name">Paquete "Minimal"</span>
-                        <span class="price-amount">100$</span>
-                    </div>
-                </div>
-                <div class="price-body">
-                    <div class="price-feature"><span class="price-feature-label">Duracion</span><span class="price-feature-value">1 Hora</span></div>
-                    <div class="price-feature"><span class="price-feature-label">Numero de Fotos</span><span class="price-feature-value">20-40</span></div>
-                    <div class="price-feature"><span class="price-feature-label">Consulta de Estilo</span><span class="price-feature-value">Incluida</span></div>
-                    <a href="#contact" class="price-btn">Reservar</a>
-                </div>
+
+        <div class="commissions-box fade-in">
+            <p class="commissions-lead">
+                Cada sesión es única. El precio se define según el tipo de trabajo, duración, locación, cantidad de fotos entregadas y el nivel de edición que necesites.
+            </p>
+            <p class="commissions-sub">
+                Escríbeme por DM de Instagram o WhatsApp y cuéntame tu idea: te respondo con disponibilidad y una cotización personalizada.
+            </p>
+
+            <div class="commissions-message-wrap">
+                <label for="servicesDirectInput" class="commissions-label">Mensaje listo para enviar (puedes editarlo)</label>
+                <input type="text" id="servicesDirectInput" class="services-direct-input" value="Hola Ara! Me interesa una sesión de fotografía y me gustaría conocer tus comisiones y disponibilidad según el tipo de trabajo." aria-label="Mensaje predeterminado para consultar comisiones">
             </div>
-            <div class="price-card featured fade-in">
-                <div class="price-header">
-                    <img src="https://ik.imagekit.io/arancel/324.jpeg" alt="Paquete Standard">
-                    <div class="price-header-overlay">
-                        <span class="price-name">Paquete "Standard"</span>
-                        <span class="price-amount">200$</span>
-                    </div>
-                </div>
-                <div class="price-body">
-                    <div class="price-feature"><span class="price-feature-label">Duracion</span><span class="price-feature-value">2 Horas</span></div>
-                    <div class="price-feature"><span class="price-feature-label">Numero de Fotos</span><span class="price-feature-value">50-70</span></div>
-                    <div class="price-feature"><span class="price-feature-label">Consulta de Estilo</span><span class="price-feature-value">Incluida</span></div>
-                    <a href="#contact" class="price-btn">Reservar</a>
-                </div>
+
+            <div class="commissions-actions">
+                <a href="https://ig.me/m/araleenciel" target="_blank" rel="noopener noreferrer" class="service-btn service-btn-dm" id="directDmBtn" data-dm-link>
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    Consultar por DM Instagram
+                </a>
+                <a href="https://wa.me/18091234567" target="_blank" rel="noopener noreferrer" class="service-btn service-btn-wa" id="directWaBtn" data-wa-link>
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Consultar por WhatsApp
+                </a>
             </div>
-            <div class="price-card fade-in">
-                <div class="price-header">
-                    <img src="https://ik.imagekit.io/arancel/325.jpeg" alt="Paquete Maximum">
-                    <div class="price-header-overlay">
-                        <span class="price-name">Paquete "Maximum"</span>
-                        <span class="price-amount">250$</span>
-                    </div>
-                </div>
-                <div class="price-body">
-                    <div class="price-feature"><span class="price-feature-label">Duracion</span><span class="price-feature-value">2+ Horas</span></div>
-                    <div class="price-feature"><span class="price-feature-label">Numero de Fotos</span><span class="price-feature-value">Todas</span></div>
-                    <div class="price-feature"><span class="price-feature-label">Consulta de Estilo</span><span class="price-feature-value">Premium</span></div>
-                    <a href="#contact" class="price-btn">Reservar</a>
-                </div>
-            </div>
+
+            <p class="commissions-note">
+                Incluye: retratos, editorial, cosplay &amp; conceptual, parejas, eventos y proyectos a medida.
+            </p>
         </div>
     </section>
+
+    <div class="dm-toast" id="dmToast" role="status" aria-live="polite"></div>
 
     <!-- ===== PRESENTACION ARACELYS ===== -->
     <section class="testimonials">
         <div class="testimonial-card fade-in">
-            <img src="URL_AQUI_IMAGEN_TESTIMONIO_ARACELYS" alt="Aracelys Hernandez" class="testimonial-avatar">
-            <h3 class="testimonial-name">Aracelys Hernandez</h3>
-            <p class="testimonial-text">"Para mi, la fotografia no es solo capturar una imagen, es preservar una emocion, un instante que nunca volvera. Cada sesion es una historia unica y mi compromiso es contarla con luz, color y autenticidad. Gracias por confiar en mi trabajo y permitirme ser parte de tus momentos mas especiales."</p>
-        </div>
-        <div class="testimonial-nav">
-            <div class="testimonial-dot active"></div>
-            <div class="testimonial-dot"></div>
-            <div class="testimonial-dot"></div>
+            <img src="https://ik.imagekit.io/arancel/808501254_18069931991752099_1172092219998358095_n.jpg?tr=w-1600,h-1000,fo-face,c-at_max" alt="Aracelys Hernandez" class="testimonial-photo">
+            <div class="testimonial-fade" aria-hidden="true"></div>
+            <div class="testimonial-content">
+                <span class="testimonial-label">Sobre la artista</span>
+                <h3 class="testimonial-name">Aracelys Hernandez</h3>
+                <p class="testimonial-text">Para mí, la fotografía no es solo capturar una imagen: es preservar una emoción, un instante que nunca volverá. Cada sesión es una historia única y mi compromiso es contarla con luz, color y autenticidad. Gracias por confiar en mi trabajo y permitirme ser parte de tus momentos más especiales.</p>
+            </div>
         </div>
     </section>
 
@@ -1883,15 +2869,15 @@
                 <ul>
                     <li><a href="#about">Sobre Mi</a></li>
                     <li><a href="#projects">Proyectos</a></li>
-                    <li><a href="#prices">Precios</a></li>
+                    <li><a href="#comisiones">Comisiones</a></li>
                     <li><a href="#contact">Contacto</a></li>
                 </ul>
             </div>
             <div class="footer-social">
-                <a href="https://www.instagram.com/araleenciel/" target="_blank" title="Instagram">
+                <a href="https://www.instagram.com/araleenciel/" target="_blank" rel="noopener noreferrer" title="Instagram @araleenciel">
                     <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
                 </a>
-                <a href="https://wa.me/18091234567" target="_blank" title="WhatsApp">
+                <a href="https://wa.me/18091234567" target="_blank" rel="noopener noreferrer" title="WhatsApp" data-wa-link>
                     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 </a>
             </div>
@@ -1910,6 +2896,394 @@
 
     <!-- ===== JAVASCRIPT ===== -->
     <script>
+        // ===== CONFIGURACION DE CONTACTO E INSTAGRAM =====
+        // Actualiza whatsappNumber con el numero real de Ara (codigo de pais + numero, sin "+" ni espacios).
+        // Opcional: si conectas un feed gratuito de Behold.so, pega su URL JSON en beholdFeedUrl para sincronizar fotos en vivo.
+        const ARA_CONTACT_CONFIG = {
+            instagramHandle: 'araleenciel',
+            whatsappNumber: '18091234567',
+            defaultMessage: 'Hola Ara! Me interesa una sesión de fotografía y me gustaría conocer tus comisiones y disponibilidad según el tipo de trabajo.',
+            beholdFeedUrl: ''
+        };
+
+        const INSTAGRAM_POSTS = [
+            {
+                image: 'https://ik.imagekit.io/hp9cetvgb/fotos/REEDITADA%202.png?updatedAt=1788649988245',
+                caption: 'Serie Brisa · Luz suave y natural en exteriores.',
+                url: 'https://www.instagram.com/araleenciel/',
+                comments: [
+                    { author: '@sofia.m', initial: 'S', text: 'Qué luz tan increíble ✨' },
+                    { author: '@diego_ph', initial: 'D', text: 'Los tonos azules 🔥' }
+                ]
+            },
+            {
+                image: 'https://ik.imagekit.io/hp9cetvgb/fotos/Princesa%20mononoke%204.png?updatedAt=1788650307887',
+                caption: 'Princesa Mononoke · Sesión conceptual en bosque.',
+                url: 'https://www.instagram.com/araleenciel/',
+                comments: [
+                    { author: '@valen.cos', initial: 'V', text: 'Pura magia este cuadro 💚' },
+                    { author: '@marcos.art', initial: 'M', text: 'El mejor cosplay!' }
+                ]
+            },
+            {
+                image: 'https://ik.imagekit.io/hp9cetvgb/fotos/fondo%20rosa%201.png?updatedAt=1787446132803',
+                caption: 'Hot Pink · Retrato editorial con geles de color.',
+                url: 'https://www.instagram.com/araleenciel/',
+                comments: [
+                    { author: '@camila.r', initial: 'C', text: 'Quiero una sesión así 😍' },
+                    { author: '@nati_b', initial: 'N', text: 'Brutal esa paleta 💗' }
+                ]
+            },
+            {
+                image: 'https://ik.imagekit.io/hp9cetvgb/fotos/carlos%20rock%201.1.png?updatedAt=1787444994442',
+                caption: 'Rocket Queen · Actitud y contraste escénico.',
+                url: 'https://www.instagram.com/araleenciel/',
+                comments: [
+                    { author: '@alex.rock', initial: 'A', text: 'Tremenda energía 🎸' },
+                    { author: '@luci_v', initial: 'L', text: 'Arte puro como siempre' }
+                ]
+            },
+            {
+                image: 'https://ik.imagekit.io/hp9cetvgb/fotos/los%20amantes%20-%205.png?updatedAt=1790121318660',
+                caption: 'Amantes · Composición íntima y cinematográfica.',
+                url: 'https://www.instagram.com/araleenciel/',
+                comments: [
+                    { author: '@paula.g', initial: 'P', text: 'Emoción en cada foto 🤍' },
+                    { author: '@elena_s', initial: 'E', text: 'Hermosa composición!' }
+                ]
+            }
+        ];
+
+        function showToast(text) {
+            const toast = document.getElementById('dmToast');
+            if (!toast) return;
+            toast.textContent = text;
+            toast.classList.add('show');
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => toast.classList.remove('show'), 3400);
+        }
+
+        function buildWhatsAppUrl(message) {
+            const text = encodeURIComponent(message || ARA_CONTACT_CONFIG.defaultMessage);
+            return `https://wa.me/${ARA_CONTACT_CONFIG.whatsappNumber}?text=${text}`;
+        }
+
+        function buildInstagramDmUrl(message) {
+            const text = encodeURIComponent(message || ARA_CONTACT_CONFIG.defaultMessage);
+            return `https://ig.me/m/${ARA_CONTACT_CONFIG.instagramHandle}?text=${text}`;
+        }
+
+        function initContactLinks() {
+            const directInput = document.getElementById('servicesDirectInput');
+            const directDmBtn = document.getElementById('directDmBtn');
+            const directWaBtn = document.getElementById('directWaBtn');
+
+            function syncDirectButtons() {
+                const msg = (directInput && directInput.value.trim()) || ARA_CONTACT_CONFIG.defaultMessage;
+                if (directDmBtn) {
+                    directDmBtn.dataset.dmMessage = msg;
+                    directDmBtn.href = buildInstagramDmUrl(msg);
+                }
+                if (directWaBtn) {
+                    directWaBtn.dataset.waMessage = msg;
+                    directWaBtn.href = buildWhatsAppUrl(msg);
+                }
+            }
+
+            document.querySelectorAll('[data-wa-link]').forEach(link => {
+                const msg = link.dataset.waMessage || ARA_CONTACT_CONFIG.defaultMessage;
+                link.href = buildWhatsAppUrl(msg);
+            });
+
+            document.querySelectorAll('[data-dm-link]').forEach(link => {
+                const msg = link.dataset.dmMessage || ARA_CONTACT_CONFIG.defaultMessage;
+                link.href = buildInstagramDmUrl(msg);
+                link.addEventListener('click', () => {
+                    const activeMsg = link.dataset.dmMessage || ARA_CONTACT_CONFIG.defaultMessage;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(activeMsg)
+                            .then(() => showToast('Abriendo DM de Ara · Mensaje copiado por si necesitas pegarlo'))
+                            .catch(() => showToast('Abriendo DM de @' + ARA_CONTACT_CONFIG.instagramHandle));
+                    } else {
+                        showToast('Abriendo DM de @' + ARA_CONTACT_CONFIG.instagramHandle);
+                    }
+                });
+            });
+
+            if (directInput) {
+                directInput.addEventListener('input', syncDirectButtons);
+                syncDirectButtons();
+            }
+        }
+
+        function renderInstagramPosts(posts) {
+            const grid = document.getElementById('igGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            // Limpiar rotadores previos
+            if (window.__igCommentTimers) {
+                window.__igCommentTimers.forEach(clearInterval);
+            }
+            window.__igCommentTimers = [];
+
+            posts.slice(0, 5).forEach((post) => {
+                const card = document.createElement('a');
+                card.className = 'ig-post-card';
+                card.href = post.url || `https://www.instagram.com/${ARA_CONTACT_CONFIG.instagramHandle}/`;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+                card.setAttribute('aria-label', post.caption || 'Publicación de Instagram de @araleenciel');
+
+                // Media (imagen + overlay + badge)
+                const media = document.createElement('div');
+                media.className = 'ig-post-media';
+
+                const img = document.createElement('img');
+                img.src = post.image;
+                img.alt = post.caption || 'Publicación en Instagram';
+                img.loading = 'lazy';
+                media.appendChild(img);
+
+                const badge = document.createElement('span');
+                badge.className = 'ig-post-badge';
+                badge.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg>';
+                media.appendChild(badge);
+
+                const overlay = document.createElement('div');
+                overlay.className = 'ig-post-overlay';
+                const cap = document.createElement('p');
+                cap.className = 'ig-post-caption';
+                cap.textContent = post.caption || '';
+                const hint = document.createElement('span');
+                hint.className = 'ig-post-link-hint';
+                hint.textContent = 'Ver en Instagram →';
+                overlay.appendChild(cap);
+                overlay.appendChild(hint);
+                media.appendChild(overlay);
+                card.appendChild(media);
+
+                // Footer con comentarios rotativos
+                const comments = Array.isArray(post.comments) ? post.comments.filter(c => c && (c.text || c.author)) : [];
+                const footer = document.createElement('div');
+                footer.className = 'ig-post-footer';
+
+                if (comments.length === 0) {
+                    const avatar = document.createElement('span');
+                    avatar.className = 'ig-comment-avatar';
+                    avatar.textContent = 'A';
+                    const body = document.createElement('div');
+                    body.className = 'ig-comment-body';
+                    const slide = document.createElement('div');
+                    slide.className = 'ig-comment-slide active';
+                    slide.innerHTML = '<span class="ig-comment-author">@araleenciel</span><span class="ig-comment-text">Ver publicación en Instagram</span>';
+                    body.appendChild(slide);
+                    footer.appendChild(avatar);
+                    footer.appendChild(body);
+                } else {
+                    const avatar = document.createElement('span');
+                    avatar.className = 'ig-comment-avatar';
+                    avatar.textContent = comments[0].initial || (comments[0].author || 'A').replace('@', '').charAt(0).toUpperCase();
+
+                    const body = document.createElement('div');
+                    body.className = 'ig-comment-body';
+
+                    comments.forEach((comment, idx) => {
+                        const slide = document.createElement('div');
+                        slide.className = 'ig-comment-slide' + (idx === 0 ? ' active' : '');
+                        slide.dataset.index = String(idx);
+
+                        const author = document.createElement('span');
+                        author.className = 'ig-comment-author';
+                        author.textContent = comment.author || '@cliente';
+
+                        const txt = document.createElement('span');
+                        txt.className = 'ig-comment-text';
+                        txt.textContent = comment.text || '';
+
+                        slide.appendChild(author);
+                        slide.appendChild(txt);
+                        body.appendChild(slide);
+                    });
+
+                    footer.appendChild(avatar);
+                    footer.appendChild(body);
+
+                    if (comments.length > 1) {
+                        const dots = document.createElement('div');
+                        dots.className = 'ig-comment-dots';
+                        comments.forEach((_, idx) => {
+                            const dot = document.createElement('span');
+                            dot.className = 'ig-comment-dot' + (idx === 0 ? ' active' : '');
+                            dots.appendChild(dot);
+                        });
+                        footer.appendChild(dots);
+
+                        let current = 0;
+                        const timer = setInterval(() => {
+                            const slides = body.querySelectorAll('.ig-comment-slide');
+                            const dotEls = dots.querySelectorAll('.ig-comment-dot');
+                            if (!slides.length) return;
+                            slides[current].classList.remove('active');
+                            if (dotEls[current]) dotEls[current].classList.remove('active');
+                            current = (current + 1) % slides.length;
+                            slides[current].classList.add('active');
+                            if (dotEls[current]) dotEls[current].classList.add('active');
+                            const c = comments[current];
+                            avatar.textContent = c.initial || (c.author || 'A').replace('@', '').charAt(0).toUpperCase();
+                        }, 3200);
+                        window.__igCommentTimers.push(timer);
+                    }
+                }
+
+                card.appendChild(footer);
+                grid.appendChild(card);
+            });
+        }
+
+        async function initInstagramFeed() {
+            renderInstagramPosts(INSTAGRAM_POSTS);
+            if (!ARA_CONTACT_CONFIG.beholdFeedUrl) return;
+            try {
+                const res = await fetch(ARA_CONTACT_CONFIG.beholdFeedUrl);
+                if (!res.ok) return;
+                const data = await res.json();
+                const rawPosts = Array.isArray(data) ? data : (data.posts || []);
+                if (!rawPosts.length) return;
+                const mapped = rawPosts.slice(0, 5).map((item, idx) => ({
+                    image: item.sizes?.medium?.mediaUrl || item.mediaUrl || INSTAGRAM_POSTS[idx]?.image,
+                    caption: item.prunedCaption || item.caption || INSTAGRAM_POSTS[idx]?.caption || '',
+                    url: item.permalink || `https://www.instagram.com/${ARA_CONTACT_CONFIG.instagramHandle}/`,
+                    comments: INSTAGRAM_POSTS[idx]?.comments || []
+                }));
+                renderInstagramPosts(mapped);
+            } catch (_) {
+                // Mantiene las publicaciones configuradas localmente si falla la red
+            }
+        }
+
+        initContactLinks();
+        initInstagramFeed();
+
+
+        // ===== SCROLL HINT: ocultar al hacer scroll =====
+        (function initScrollHint() {
+            const hint = document.getElementById('scrollHint');
+            if (!hint) return;
+            const hide = () => {
+                if (window.pageYOffset > 40) hint.classList.add('hidden');
+                else hint.classList.remove('hidden');
+            };
+            window.addEventListener('scroll', hide, { passive: true });
+            hide();
+        })();
+
+
+        // ===== PAGE LOADER / BIENVENIDA =====
+        (function initPageLoader() {
+            const loader = document.getElementById('pageLoader');
+            const bar = document.getElementById('pageLoaderBar');
+            const pctEl = document.getElementById('pageLoaderPct');
+            if (!loader) return;
+
+            let progress = 0;
+            let finished = false;
+            const minTime = 1600; // ms mínimo para ver la animación
+            const start = performance.now();
+
+            function setProgress(p) {
+                progress = Math.max(progress, Math.min(100, p));
+                if (bar) bar.style.width = progress + '%';
+                if (pctEl) pctEl.textContent = Math.round(progress);
+            }
+
+            // Progreso simulado suave mientras carga
+            const tick = setInterval(() => {
+                if (finished) return;
+                if (progress < 85) {
+                    setProgress(progress + (progress < 40 ? 3.2 : progress < 70 ? 1.6 : 0.7));
+                }
+            }, 80);
+
+            function complete() {
+                if (finished) return;
+                finished = true;
+                clearInterval(tick);
+                setProgress(100);
+
+                const elapsed = performance.now() - start;
+                const wait = Math.max(0, minTime - elapsed);
+
+                setTimeout(() => {
+                    loader.classList.add('is-done');
+                    document.body.classList.remove('is-loading');
+                    setTimeout(() => {
+                        if (loader.parentNode) loader.parentNode.removeChild(loader);
+                    }, 900);
+                }, wait + 200);
+            }
+
+            // Cuando la página y recursos principales cargan
+            if (document.readyState === 'complete') {
+                complete();
+            } else {
+                window.addEventListener('load', complete);
+                // Fallback por si load tarda demasiado
+                setTimeout(complete, 6000);
+            }
+        })();
+
+
+        // ===== PROMESAS SOBRE MÍ (animación cíclica) =====
+        (function initAboutPromises() {
+            const root = document.getElementById('aboutPromises');
+            if (!root) return;
+            const items = Array.from(root.querySelectorAll('.promise-item'));
+            const dots = Array.from(root.querySelectorAll('.promise-dot'));
+            if (!items.length) return;
+
+            let index = 0;
+            let timer = null;
+            const INTERVAL = 2800;
+
+            function setActive(i) {
+                index = (i + items.length) % items.length;
+                items.forEach((el, n) => el.classList.toggle('is-active', n === index));
+                dots.forEach((el, n) => el.classList.toggle('is-active', n === index));
+            }
+
+            function next() { setActive(index + 1); }
+
+            function start() {
+                stop();
+                timer = setInterval(next, INTERVAL);
+            }
+            function stop() {
+                if (timer) clearInterval(timer);
+                timer = null;
+            }
+
+            items.forEach((el, i) => {
+                el.addEventListener('mouseenter', () => { stop(); setActive(i); });
+                el.addEventListener('mouseleave', start);
+                el.addEventListener('touchstart', () => { stop(); setActive(i); start(); }, { passive: true });
+            });
+            dots.forEach((el, i) => {
+                el.addEventListener('click', () => { stop(); setActive(i); start(); });
+            });
+
+            // Cuando entra en viewport, arranca; si sale, pausa
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach(e => { if (e.isIntersecting) start(); else stop(); });
+                }, { threshold: 0.35 });
+                io.observe(root);
+            } else {
+                start();
+            }
+            setActive(0);
+        })();
+
         // ===== SCROLL REVEAL =====
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
@@ -2009,7 +3383,7 @@
         window.addEventListener('scroll', () => {
             let current = '';
             sections.forEach(s => { if (pageYOffset >= s.offsetTop - 250) current = s.getAttribute('id'); });
-            document.querySelectorAll('.nav-links a').forEach(link => {
+            document.querySelectorAll('.nav-links a, .mobile-nav-links a').forEach(link => {
                 link.classList.remove('active');
                 if (link.getAttribute('href') === '#' + current) link.classList.add('active');
             });
